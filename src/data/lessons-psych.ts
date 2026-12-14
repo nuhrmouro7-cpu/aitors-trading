@@ -78,7 +78,7 @@ export const PSYCH_LESSONS: Lesson[] = [
     mistakes: [
       'Fijar objetivos de dinero mensual en lugar de objetivos de proceso.',
       'Creer que un curso o un indicador garantiza resultados.',
-      'Pasar a dinero real antes de tener una muestra amplia en simulación.',
+      'Pasar a dinero real antes de tener una muestra amplia en la cuenta de práctica.',
     ],
     summary: [
       'Las ganancias que ves en redes están filtradas por el sesgo de supervivencia.',

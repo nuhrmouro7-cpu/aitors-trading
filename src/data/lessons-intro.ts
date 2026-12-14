@@ -9,7 +9,7 @@ export const INTRO_LESSONS: Lesson[] = [
     module: 'inicio',
     title: 'Antes de empezar: las palabras que vas a oír',
     minutes: 10,
-    objective: 'Conocer el vocabulario mínimo para seguir el curso sin perderte: operación, comprar y vender, bróker, stop, objetivo, R y simulación.',
+    objective: 'Conocer el vocabulario mínimo para seguir el curso sin perderte: operación, comprar y vender, bróker, stop, objetivo, R y cuenta de práctica.',
     simple: [
       'Hacer trading es comprar algo (una acción, una moneda, el oro…) para venderlo más tarde a otro precio. Cada vez que entras y sales es una operación. Si vendes más caro de lo que compraste, ganas; si vendes más barato, pierdes.',
       'También se puede ganar cuando el precio baja: se llama "ir corto" y lo veremos más adelante. Comprar esperando que suba se llama "ir largo".',
@@ -17,7 +17,7 @@ export const INTRO_LESSONS: Lesson[] = [
       'El stop (o stop loss) es el precio al que decides salir si las cosas van mal, para que la pérdida no sea mayor de lo que aceptaste. El objetivo (take profit) es el precio al que recoges la ganancia. Los dos se deciden antes de entrar, con la cabeza fría.',
       'Una "R" es lo que arriesgas en una operación. Si estás dispuesto a perder 100 € y ganas 200 €, has ganado 2 R. Hablar en R en lugar de euros permite comparar operaciones de distinto tamaño.',
       'En el gráfico verás "velas": cada rectángulo resume lo que hizo el precio en un periodo (un minuto, una hora, un día). Verde si terminó más alto de lo que empezó, rojo si terminó más bajo. No hace falta más por ahora.',
-      'Todo lo que hagas aquí es simulación: dinero ficticio (los 10.000 € del panel) para aprender sin arriesgar nada real.',
+      'Todo lo que hagas aquí es con la cuenta de práctica: dinero ficticio (los 10.000 € del panel) para aprender sin arriesgar nada real.',
     ],
     technical: [
       'El orden del curso es intencionado: primero psicología y gestión del riesgo, después el funcionamiento de los mercados y, más tarde, el análisis. La mayoría de errores de quien empieza no vienen de no saber leer un gráfico, sino de arriesgar demasiado y operar por impulso.',
@@ -39,7 +39,7 @@ export const INTRO_LESSONS: Lesson[] = [
       'Operación = entrar y salir. Ir largo = ganar si sube; ir corto = ganar si baja.',
       'Stop = salida si va mal; objetivo = salida si va bien. Se deciden antes de entrar.',
       '1 R = lo que arriesgas en una operación.',
-      'Aquí todo es simulación: no hay dinero real en juego.',
+      'Aquí todo es con la cuenta de práctica: no hay dinero real en juego.',
     ],
     glossary: ['trading', 'broker', 'posicion-larga', 'posicion-corta', 'stop-loss', 'take-profit', 'r-multiplo'],
     questions: [

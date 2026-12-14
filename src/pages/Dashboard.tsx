@@ -33,10 +33,10 @@ export function Dashboard() {
     initial: { value: eur(acc.initial, 0), sub: 'Configurable en Ajustes' },
     balance: { value: eur(acc.balance, 2), sub: 'Capital inicial + resultado realizado' },
     equity: { value: eur(acc.equity, 2), sub: 'Balance + resultado no realizado' },
-    pnl: { value: eurSigned(acc.pnl, 2), sub: 'Resultado simulado acumulado', tone: acc.pnl > 0 ? 'pos' : acc.pnl < 0 ? 'neg' : '' },
+    pnl: { value: eurSigned(acc.pnl, 2), sub: 'Resultado acumulado', tone: acc.pnl > 0 ? 'pos' : acc.pnl < 0 ? 'neg' : '' },
     return: { value: pctSigned(acc.ret, 2), sub: 'Sobre el capital inicial', tone: acc.ret > 0 ? 'pos' : acc.ret < 0 ? 'neg' : '' },
-    open: { value: String(acc.open), sub: 'Posiciones simuladas abiertas' },
-    closed: { value: String(acc.closed), sub: 'Operaciones simuladas cerradas' },
+    open: { value: String(acc.open), sub: 'Posiciones abiertas' },
+    closed: { value: String(acc.closed), sub: 'Operaciones cerradas' },
     progress: { value: pct(prog.ratio, 0), sub: `${prog.done} de ${prog.total} lecciones disponibles` },
     lessons: { value: String(prog.done), sub: 'Lecciones completadas' },
     exams: { value: String(s.exams.length), sub: 'Exámenes realizados' },
@@ -82,9 +82,9 @@ export function Dashboard() {
     ),
     equity: () => (
       <div className="card">
-        <div className="card-head"><h3>Evolución del capital virtual</h3><span className="badge">Simulación</span></div>
+        <div className="card-head"><h3>Evolución del capital virtual</h3><span className="badge">Cuenta de práctica</span></div>
         {acc.closed === 0 ? (
-          <Empty icon="chart" title="Aún no hay operaciones simuladas">La curva se dibujará con cada operación cerrada en el simulador o en Market Replay (fase 6). No se muestran datos inventados.</Empty>
+          <Empty icon="chart" title="Aún no hay operaciones">La curva se dibujará con cada operación cerrada en el simulador o en Market Replay (fase 6). No se muestran datos inventados.</Empty>
         ) : <LineChart series={[{ name: 'Capital', values: acc.curve }]} baseline={acc.initial} format={v => eur(v, 0)} xLabel="Operación" ariaLabel="Curva de capital virtual" />}
       </div>
     ),
@@ -131,7 +131,7 @@ export function Dashboard() {
     ),
     trades: () => (
       <div className="card">
-        <div className="card-head"><h3>Últimas operaciones simuladas</h3></div>
+        <div className="card-head"><h3>Últimas operaciones</h3></div>
         <Empty icon="play" title="Sin operaciones">El simulador de paper trading llega en la fase 6. Mientras tanto puedes registrar tus prácticas en el <a href={href('/diario')}>diario</a>.</Empty>
       </div>
     ),

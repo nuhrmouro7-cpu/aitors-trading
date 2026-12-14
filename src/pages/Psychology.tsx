@@ -44,7 +44,7 @@ function Hub() {
   const ls = lessonsOf('psicologia')
   const tools: [Tab, string, string][] = [
     ['chequeo', 'brain', 'Evalúa cómo llegas a la sesión y recibe una recomendación (operar, precaución o pausa).'],
-    ['checklist', 'check', 'Comprueba tu plan antes de cada operación simulada.'],
+    ['checklist', 'check', 'Comprueba tu plan antes de cada operación.'],
     ['impulsos', 'flame', 'Anota impulsos (FOMO, revancha, mover el stop…) y si los resististe.'],
     ['plan', 'shield', 'Tus reglas medibles y el detector de incumplimientos.'],
     ['escenarios', 'users', 'Practica decisiones en situaciones emocionalmente difíciles.'],

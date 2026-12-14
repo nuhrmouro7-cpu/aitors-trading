@@ -26,18 +26,18 @@ export function SettingsPage() {
           <p className="small muted" style={{ margin: 0 }}>Para mostrar u ocultar bloques del dashboard usa el botón «Personalizar» del <a href={href('/')}>dashboard</a>.</p>
         </div>
         <div className="card stack">
-          <h2>Cuenta simulada</h2>
-          <p className="small muted" style={{ margin: 0 }}>Capital inicial actual: <b>{eur(capital, 0)}</b> · operaciones simuladas registradas: {trades}. Todo el capital es ficticio.</p>
+          <h2>Cuenta de práctica</h2>
+          <p className="small muted" style={{ margin: 0 }}>Capital inicial actual: <b>{eur(capital, 0)}</b> · operaciones registradas: {trades}. Es dinero de práctica, no real.</p>
           <div className="row" style={{ alignItems: 'flex-end' }}>
             <div style={{ maxWidth: 240 }}><NumField label="Nuevo capital inicial" suffix="€" value={newCap} onChange={setNewCap} min={100} max={10_000_000} /></div>
             <button className="btn" disabled={newCap === capital} onClick={async () => {
-              if (await confirmDialog({ title: 'Cambiar capital y reiniciar la cuenta', body: <>La cuenta simulada se reiniciará con <b>{eur(newCap, 0)}</b> y se borrarán sus operaciones simuladas. Tu academia, diario y cuaderno no se tocan.</>, confirm: 'Cambiar y reiniciar' })) {
-                setState(s => ({ ...s, account: { initialCapital: newCap, createdAt: new Date().toISOString(), trades: [] } })); toast('Cuenta simulada reiniciada')
+              if (await confirmDialog({ title: 'Cambiar capital y reiniciar la cuenta', body: <>La cuenta de práctica se reiniciará con <b>{eur(newCap, 0)}</b> y se borrarán sus operaciones. Tu academia, diario y cuaderno no se tocan.</>, confirm: 'Cambiar y reiniciar' })) {
+                setState(s => ({ ...s, account: { initialCapital: newCap, createdAt: new Date().toISOString(), trades: [] } })); toast('Cuenta de práctica reiniciada')
               }
             }}>Aplicar</button>
             <button className="btn danger" onClick={async () => {
-              if (await confirmDialog({ title: 'Reiniciar la cuenta simulada', body: `Se borrarán las operaciones simuladas y el capital volverá a ${eur(capital, 0)}.`, confirm: 'Reiniciar', danger: true })) {
-                setState(s => ({ ...s, account: { ...s.account, createdAt: new Date().toISOString(), trades: [] } })); toast('Cuenta simulada reiniciada')
+              if (await confirmDialog({ title: 'Reiniciar la cuenta de práctica', body: `Se borrarán las operaciones y el capital volverá a ${eur(capital, 0)}.`, confirm: 'Reiniciar', danger: true })) {
+                setState(s => ({ ...s, account: { ...s.account, createdAt: new Date().toISOString(), trades: [] } })); toast('Cuenta de práctica reiniciada')
               }
             }}>Reiniciar cuenta</button>
           </div>

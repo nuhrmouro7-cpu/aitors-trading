@@ -36,6 +36,8 @@ export interface Settings {
   widgets: { id: WidgetId; visible: boolean }[]
   kpis: KpiId[]
   lastBackup?: string
+  /** Menú completo con todas las secciones (por defecto, menú sencillo). */
+  fullMenu?: boolean
 }
 
 export interface SimTrade {

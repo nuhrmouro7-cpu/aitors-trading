@@ -47,7 +47,7 @@ export function JournalPage() {
       <PageHead eyebrow="Espacio personal" title="Diario inteligente" actions={<>
         <button className="btn" disabled={!journal.length} onClick={() => { download(`diario-aitors-${dayKey()}.csv`, toCSV(journal), 'text/csv'); toast('CSV exportado') }}><Icon name="download" /> Exportar CSV</button>
         <button className="btn primary" onClick={() => setEditing(blank())}><Icon name="plus" /> Nueva operación</button>
-      </>}>Registra cada operación (simulada o de práctica) con su contexto emocional. Las métricas se calculan en múltiplos de R: resultado ÷ riesgo.</PageHead>
+      </>}>Registra cada operación (de práctica) con su contexto emocional. Las métricas se calculan en múltiplos de R: resultado ÷ riesgo.</PageHead>
 
       {journal.length > 0 && (
         <div className="grid g4 mb">

@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { NAV, ALL_ITEMS } from './data/nav'
+import { NAV, ALL_ITEMS, SIMPLE_NAV } from './data/nav'
 import { Icon, Logo } from './components/Icon'
 import { UiHost, Modal } from './components/ui'
 import { TutorDrawer } from './components/Tutor'
@@ -27,7 +27,7 @@ import { AIPage } from './pages/AI'
 import { SettingsPage } from './pages/Settings'
 import { DataPage } from './pages/Data'
 import { IntegrationsPage, DataSourcesPage, FeatureStatusPage } from './pages/System'
-import { PendingPage, NotFound } from './pages/Pending'
+import { PendingPage, NotFound, SectionsPage } from './pages/Pending'
 
 type Route = [string, (p: Record<string, string>) => ReactNode]
 const ROUTES: Route[] = [
@@ -63,6 +63,7 @@ const ROUTES: Route[] = [
   ['/integraciones', () => <IntegrationsPage />],
   ['/fuentes-datos', () => <DataSourcesPage />],
   ['/estado', () => <FeatureStatusPage />],
+  ['/secciones', () => <SectionsPage />],
 ]
 
 function resolve(path: string): ReactNode {
@@ -103,6 +104,7 @@ const SHORTCUTS: [string, string][] = [
 export default function App() {
   const path = usePath()
   const theme = useStore(s => s.settings.theme)
+  const fullMenu = useStore(s => s.settings.fullMenu ?? false)
   const name = useStore(s => s.profile.name)
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
@@ -157,7 +159,7 @@ export default function App() {
             <div className="brand-sub">Learn. Analyze. Test. Evolve.</div>
           </div>
         </a>
-        {NAV.map(g => (
+        {fullMenu ? NAV.map(g => (
           <div className="nav-group" key={g.id}>
             <button className="nav-group-btn" aria-expanded={!collapsed[g.id]} onClick={() => setCollapsed(c => ({ ...c, [g.id]: !c[g.id] }))}>
               {g.label}<Icon name={collapsed[g.id] ? 'chevron' : 'chevronDown'} className="ico" />
@@ -167,6 +169,16 @@ export default function App() {
                 <Icon name={i.icon} />
                 <span>{i.label}</span>
                 {i.status === 'pendiente' && <span className="dot" title="Pendiente de desarrollo">pronto</span>}
+              </a>
+            ))}
+          </div>
+        )) : SIMPLE_NAV.map(g => (
+          <div className="nav-group" key={g.id}>
+            <div className="nav-group-btn" style={{ cursor: 'default' }}>{g.label}</div>
+            {g.items.map(i => (
+              <a key={i.path} href={href(i.path)} className={'nav-link' + (isActive(i.path) ? ' active' : '')} aria-current={isActive(i.path) ? 'page' : undefined}>
+                <Icon name={i.icon} />
+                <span>{i.label}</span>
               </a>
             ))}
           </div>
@@ -182,11 +194,10 @@ export default function App() {
             <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
           </button>
           <a className="btn ghost sm hide-sm" href={href('/perfil')} aria-label="Mi perfil"><Icon name="user" />{name}</a>
-          <span className="badge amber" title="Toda la operativa de la plataforma es simulada">SIMULACIÓN</span>
         </header>
         <main className="content" id="contenido" tabIndex={-1}>{resolve(path)}</main>
         <footer className="footer">
-          Aitors Trading · Plataforma educativa privada. No es asesoramiento financiero ni un servicio de inversión. Todo el capital y las operaciones son ficticios.
+          Aitors Trading · Plataforma educativa privada. No es asesoramiento financiero ni un servicio de inversión. El capital es de práctica.
           Tus datos se guardan solo en este navegador · <a href={href('/datos/copias')}>Copia de seguridad</a> · <button className="btn ghost sm" style={{ padding: '0 4px' }} onClick={() => setHelpOpen(true)}>Atajos de teclado</button>
         </footer>
       </div>

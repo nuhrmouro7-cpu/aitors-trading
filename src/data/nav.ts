@@ -102,3 +102,25 @@ export const ALL_ITEMS: NavItem[] = NAV.flatMap(g => g.items)
 export function itemByPath(path: string): NavItem | undefined {
   return ALL_ITEMS.find(i => i.path === path)
 }
+
+/** Menú sencillo por defecto: solo lo que se usa a diario (petición del usuario: "demasiados apartados"). */
+export const SIMPLE_NAV: { id: string; label: string; items: { label: string; path: string; icon: string }[] }[] = [
+  { id: 's-aprender', label: 'Aprender', items: [
+    { label: 'Inicio', path: '/', icon: 'grid' },
+    { label: 'Academia', path: '/academia', icon: 'cap' },
+    { label: 'Psicología', path: '/psicologia', icon: 'brain' },
+    { label: 'Exámenes y repaso', path: '/examenes', icon: 'check' },
+    { label: 'Glosario', path: '/glosario', icon: 'list' },
+  ] },
+  { id: 's-practicar', label: 'Practicar', items: [
+    { label: 'Gestión de riesgos', path: '/riesgos', icon: 'shield' },
+    { label: 'Calculadoras', path: '/calculadoras', icon: 'calc' },
+    { label: 'Diario', path: '/diario', icon: 'journal' },
+    { label: 'Cuaderno', path: '/cuaderno', icon: 'notebook' },
+  ] },
+  { id: 's-tu', label: 'Tú', items: [
+    { label: 'Mi progreso', path: '/progreso', icon: 'target' },
+    { label: 'Preguntar a la IA', path: '/ia', icon: 'ai' },
+    { label: 'Todas las secciones', path: '/secciones', icon: 'layers' },
+  ] },
+]

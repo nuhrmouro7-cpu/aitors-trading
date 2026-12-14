@@ -1,0 +1,16 @@
+{
+  "name": "Aitors Trading",
+  "short_name": "Aitors Trading",
+  "description": "Academia de trading desde cero con cuenta de práctica.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090E16",
+  "theme_color": "#090E16",
+  "lang": "es",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

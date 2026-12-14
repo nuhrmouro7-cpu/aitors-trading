@@ -25,6 +25,8 @@ export type ExerciseId =
   | 'red-flags' | 'supply-demand' | 'orders' | 'volatility' | 'plan-builder'
   | 'classify-stock-news' | 'index-basket' | 'etf-costs' | 'classify-wait' | 'fx-pair' | 'classify-commodities'
   | 'classify-crypto-safety' | 'classify-fact-opinion' | 'session-clock' | 'correlation-risk' | 'esma-limits' | 'order-routine'
+  | 'candle-builder' | 'timeframes' | 'trend-spot' | 'random-or-real' | 'sr-levels' | 'classify-breakout'
+  | 'classify-volume' | 'classify-fear' | 'moving-average' | 'rsi-lab' | 'atr-stop' | 'classify-indicators'
 
 export interface Lesson {
   id: string

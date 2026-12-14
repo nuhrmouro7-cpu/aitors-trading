@@ -56,7 +56,7 @@ export function LineChart({ series, height = 220, format = (v: number) => String
         {series.map((s, si) => (
           <polyline key={si} fill="none" stroke={s.color ?? 'var(--green)'} strokeWidth={s.width ?? 2} strokeOpacity={s.opacity ?? 1}
             strokeDasharray={s.dashed ? '5 4' : undefined} strokeLinejoin="round"
-            points={s.values.map((v, i) => `${x(i)},${y(v)}`).join(' ')} />
+            points={s.values.map((v, i) => Number.isFinite(v) ? `${x(i)},${y(v)}` : null).filter(Boolean).join(' ')} />
         ))}
         {hover !== null && main && Number.isFinite(main.values[hover]) && (
           <g>

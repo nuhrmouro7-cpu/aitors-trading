@@ -7,6 +7,7 @@ import { costImpact, expectancy, leverageMargin, lossStreakCurve, pipValue, posi
 
 import { FirstTradeEx, ClassifyTradingEx, ClassifyExpectationsEx, ClassifyAssetsEx, ClassifyBiasEx, RedFlagsEx, SupplyDemandEx, OrdersEx, VolatilityEx, PlanBuilderEx } from './Exercises2'
 import { ClassifyStockNewsEx, IndexBasketEx, EtfCostsEx, ClassifyWaitEx, FxPairEx, ClassifyCommoditiesEx, ClassifyCryptoSafetyEx, ClassifyFactOpinionEx, SessionClockEx, CorrelationRiskEx, EsmaLimitsEx, OrderRoutineEx } from './Exercises3'
+import { CandleBuilderEx, TimeframesEx, TrendSpotEx, RandomOrRealEx, SrLevelsEx, ClassifyBreakoutEx, ClassifyVolumeEx, ClassifyFearEx, MovingAverageEx, RsiLabEx, AtrStopEx, ClassifyIndicatorsEx } from './Exercises4'
 
 // Ejercicios interactivos incrustados en las lecciones. Todos usan el motor de cálculo probado.
 
@@ -18,6 +19,8 @@ export function Exercise({ id }: { id: ExerciseId }) {
     'classify-bias': ClassifyBiasEx, 'red-flags': RedFlagsEx, 'supply-demand': SupplyDemandEx, 'orders': OrdersEx, 'volatility': VolatilityEx, 'plan-builder': PlanBuilderEx,
     'classify-stock-news': ClassifyStockNewsEx, 'index-basket': IndexBasketEx, 'etf-costs': EtfCostsEx, 'classify-wait': ClassifyWaitEx, 'fx-pair': FxPairEx, 'classify-commodities': ClassifyCommoditiesEx,
     'classify-crypto-safety': ClassifyCryptoSafetyEx, 'classify-fact-opinion': ClassifyFactOpinionEx, 'session-clock': SessionClockEx, 'correlation-risk': CorrelationRiskEx, 'esma-limits': EsmaLimitsEx, 'order-routine': OrderRoutineEx,
+    'candle-builder': CandleBuilderEx, 'timeframes': TimeframesEx, 'trend-spot': TrendSpotEx, 'random-or-real': RandomOrRealEx, 'sr-levels': SrLevelsEx, 'classify-breakout': ClassifyBreakoutEx,
+    'classify-volume': ClassifyVolumeEx, 'classify-fear': ClassifyFearEx, 'moving-average': MovingAverageEx, 'rsi-lab': RsiLabEx, 'atr-stop': AtrStopEx, 'classify-indicators': ClassifyIndicatorsEx,
   }
   const C = map[id]
   return <div className="card flat" style={{ background: 'var(--bg-2)' }}><C /></div>

@@ -1,6 +1,20 @@
 export interface Term { id: string; term: string; def: string; area: 'fundamentos' | 'riesgo' | 'psicologia' | 'analisis' | 'mercados' }
 
 export const GLOSSARY: Term[] = [
+  { id: 'vela-japonesa', term: 'Vela japonesa', area: 'analisis', def: 'Representación del precio de un periodo con apertura, máximo, mínimo y cierre (OHLC). Cuerpo verde si cierra por encima de la apertura; rojo si cierra por debajo.' },
+  { id: 'temporalidad', term: 'Temporalidad', area: 'analisis', def: 'Tiempo que representa cada vela del gráfico (1 minuto, 1 hora, 1 día…). Cambia por completo lo que se ve.' },
+  { id: 'tendencia', term: 'Tendencia', area: 'analisis', def: 'Dirección sostenida del precio. Alcista: máximos y mínimos crecientes; bajista: decrecientes.' },
+  { id: 'rango-lateral', term: 'Rango (mercado lateral)', area: 'analisis', def: 'Fase en la que el precio oscila entre un techo y un suelo sin dirección clara.' },
+  { id: 'soporte', term: 'Soporte', area: 'analisis', def: 'Zona de precio donde la caída se ha frenado varias veces por la aparición de compradores.' },
+  { id: 'resistencia', term: 'Resistencia', area: 'analisis', def: 'Zona de precio donde la subida se ha frenado varias veces por la aparición de vendedores.' },
+  { id: 'ruptura', term: 'Ruptura (breakout)', area: 'analisis', def: 'Paso del precio a través de un soporte o resistencia. Si vuelve enseguida dentro, se llama falsa ruptura.' },
+  { id: 'pullback', term: 'Retroceso (pullback)', area: 'analisis', def: 'Vuelta temporal del precio hacia la zona rota o en contra de la tendencia antes de continuar.' },
+  { id: 'volumen', term: 'Volumen', area: 'analisis', def: 'Cantidad negociada en un periodo (acciones, contratos). En Forex al contado no hay volumen centralizado.' },
+  { id: 'media-movil', term: 'Media móvil', area: 'analisis', def: 'Media de los últimos n cierres, recalculada en cada vela. Suaviza el precio y va con retraso. SMA: simple; EMA: exponencial.' },
+  { id: 'rsi', term: 'RSI (índice de fuerza relativa)', area: 'analisis', def: 'Oscilador de 0 a 100 de Wilder (1978) que compara subidas y bajadas medias de 14 periodos.' },
+  { id: 'macd', term: 'MACD', area: 'analisis', def: 'Diferencia entre la EMA de 12 y la EMA de 26, con una línea de señal (EMA de 9). Mide el impulso.' },
+  { id: 'sobrecompra', term: 'Sobrecompra / sobreventa', area: 'analisis', def: 'Lectura alta (o baja) de un oscilador como el RSI tras subidas (o bajadas) fuertes. No indica por sí sola un giro.' },
+  { id: 'bandas-de-bollinger', term: 'Bandas de Bollinger', area: 'analisis', def: 'Media de 20 periodos ± 2 desviaciones típicas. Se abren con más volatilidad y se estrechan con menos.' },
   { id: 'activo-financiero', term: 'Activo financiero', area: 'fundamentos', def: 'Instrumento con valor económico que se puede negociar: acciones, bonos, divisas, materias primas, criptomonedas, etc.' },
   { id: 'apalancamiento', term: 'Apalancamiento', area: 'riesgo', def: 'Relación entre el tamaño de la posición (nocional) y el capital propio. Amplifica por igual ganancias y pérdidas.' },
   { id: 'ask', term: 'Ask', area: 'fundamentos', def: 'Precio al que el mercado te vende; es el precio al que compras.' },

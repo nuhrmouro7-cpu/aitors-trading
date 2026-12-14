@@ -21,3 +21,8 @@
 - La academia agrupa los temas por nivel.
 - Charla de bienvenida y página «Mi programa»: la web guarda la meta, el motivo, los días y minutos de estudio, los mercados que interesan y lo que preocupa, y con eso calcula el ritmo semanal, las lecciones de cada semana, si va al día y una fecha estimada de fin. La meta se recuerda en el inicio y en la charla diaria.
 - Frases de ánimo al empezar cada lección (cambian según si empieza tema, vuelve tras días sin estudiar, va al día o por detrás) y al completarla.
+
+## 0.4.0 · 14-dic-2026
+- Programa personal (charla de bienvenida) y frases de ánimo en cada lección.
+- Nivel 3 «Leer gráficos»: 12 lecciones en 3 temas, con 12 ejercicios sobre gráficos de velas (construir una vela, zoom de temporalidades, tendencia o rango, ¿real o azar?, encontrar el soporte, media móvil, RSI, stop con ATR…).
+- Indicadores (media, RSI, ATR) con definiciones canónicas y tests.

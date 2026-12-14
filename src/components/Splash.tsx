@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useStore } from '../lib/store'
 import { Logo } from './Icon'
 
@@ -11,6 +11,8 @@ const KEY = 'aitors:splash-seen'
 export function Splash() {
   const name = useStore(s => s.profile.name)
   const done = useStore(s => s.academy.completed)
+  const startY = useRef<number | null>(null)
+  const [drag, setDrag] = useState(0)
   const [state, setState] = useState<'show' | 'leaving' | 'gone'>(() => {
     try { return sessionStorage.getItem(KEY) ? 'gone' : 'show' } catch { return 'show' }
   })
@@ -18,11 +20,20 @@ export function Splash() {
   const returning = Object.keys(done).length > 0
   const enter = () => {
     try { sessionStorage.setItem(KEY, '1') } catch { /* sin almacenamiento */ }
+    setDrag(0)
     setState('leaving')
-    window.setTimeout(() => setState('gone'), 800)
+    document.body.classList.add('app-entering')
+    window.setTimeout(() => setState('gone'), 1500)
+    window.setTimeout(() => document.body.classList.remove('app-entering'), 1800)
   }
+  // Deslizar con el dedo hacia arriba también abre la web.
+  const onStart = (e: React.TouchEvent) => { startY.current = e.touches[0].clientY }
+  const onMove = (e: React.TouchEvent) => { if (startY.current !== null) setDrag(Math.min(0, e.touches[0].clientY - startY.current)) }
+  const onEnd = () => { if (drag < -70) enter(); else setDrag(0); startY.current = null }
   return (
-    <div className={'splash' + (state === 'leaving' ? ' leaving' : '')} role="dialog" aria-modal="true" aria-label="Bienvenida">
+    <div className={'splash' + (state === 'leaving' ? ' leaving' : '')} role="dialog" aria-modal="true" aria-label="Bienvenida"
+      onTouchStart={onStart} onTouchMove={onMove} onTouchEnd={onEnd}
+      style={drag ? { transform: `translateY(${drag}px)`, transition: 'none' } : undefined}>
       <div className="splash-glow" aria-hidden />
       <svg className="splash-chart" viewBox="0 0 600 160" preserveAspectRatio="none" aria-hidden>
         <polyline points="0,140 60,120 110,130 170,95 220,105 280,70 330,82 390,50 440,62 500,30 560,38 600,15" fill="none" stroke="var(--green)" strokeWidth="3" />
@@ -39,6 +50,7 @@ export function Splash() {
         <button className="btn primary splash-btn" onClick={enter} autoFocus>
           {returning ? 'Continuar' : 'Estoy listo'} <span aria-hidden>↑</span>
         </button>
+        <div className="splash-swipe" aria-hidden><span>⌃</span>o desliza hacia arriba</div>
         <div className="splash-note">Formación con cuenta de práctica · sin dinero real</div>
       </div>
     </div>

@@ -23,6 +23,8 @@ export type ExerciseId =
   | 'streak' | 'expectancy' | 'decision-outcome' | 'pip' | 'costs'
   | 'first-trade' | 'classify-trading' | 'classify-expectations' | 'classify-assets' | 'classify-bias'
   | 'red-flags' | 'supply-demand' | 'orders' | 'volatility' | 'plan-builder'
+  | 'classify-stock-news' | 'index-basket' | 'etf-costs' | 'classify-wait' | 'fx-pair' | 'classify-commodities'
+  | 'classify-crypto-safety' | 'classify-fact-opinion' | 'session-clock' | 'correlation-risk' | 'esma-limits' | 'order-routine'
 
 export interface Lesson {
   id: string

@@ -14,3 +14,8 @@
 - Chat dentro de la web preparado pero desactivado (opcional, de pago por uso; ver CHAT_SETUP).
 - Academia por temas con la psicología intercalada y charla diaria como paso fijo antes de estudiar.
 - Ejercicio práctico en todas las lecciones (10 nuevos: primera operación, mover el mercado, órdenes, detectar estafas, clasificar, plan propio…).
+
+## 0.3.0 · 14-dic-2026
+- Nivel 2 «Los mercados por dentro»: 12 lecciones nuevas en 3 temas, con la psicología intercalada.
+- 12 ejercicios nuevos: índice de juguete, coste de comisiones de un fondo, operar EUR/USD, reloj de mercados, riesgo correlacionado, límites de apalancamiento, ordenar la rutina y 5 de clasificar.
+- La academia agrupa los temas por nivel.

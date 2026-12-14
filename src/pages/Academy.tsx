@@ -1,6 +1,6 @@
 import { annotate } from '../data/plain'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { MODULES, lessonsOf, getLesson, ROUTE, moduleOf, UNITS, unitOf } from '../data/academy'
+import { MODULES, lessonsOf, getLesson, ROUTE, moduleOf, UNITS, unitOf, LEVEL_TITLES } from '../data/academy'
 import { getTerm } from '../data/glossary'
 import type { Question } from '../data/types'
 import { setState, useStore } from '../lib/store'
@@ -22,7 +22,7 @@ export function AcademyPage() {
   const doneTotal = ROUTE.filter(id => completed[id]).length
   return (
     <div>
-      <PageHead eyebrow="Formación · Nivel 1" title="Aitors Academy" actions={nextId && <a className="btn primary" href={href(`/academia/leccion/${nextId}`)}><Icon name="play" /> Continuar</a>}>
+      <PageHead eyebrow="Formación" title="Aitors Academy" actions={nextId && <a className="btn primary" href={href(`/academia/leccion/${nextId}`)}><Icon name="play" /> Continuar</a>}>
         Curso por temas. La psicología va dentro de cada tema, justo después de lo que acabas de aprender. {doneTotal} de {ROUTE.length} lecciones hechas.
       </PageHead>
       <DailyTalkReminder />
@@ -30,8 +30,11 @@ export function AcademyPage() {
       <div className="stack">
         {UNITS.map((u, ui) => {
           const done = u.lessons.filter(id => completed[id]).length
+          const newLevel = ui === 0 || UNITS[ui - 1].level !== u.level
           return (
-            <div key={u.id} className="card">
+            <div key={u.id} className="stack" style={{ gap: 10 }}>
+            {newLevel && <h2 className={ui === 0 ? '' : 'mt'} style={{ marginBottom: 0 }}>{LEVEL_TITLES[u.level] ?? `Nivel ${u.level}`}</h2>}
+            <div className="card">
               <div className="row between" style={{ alignItems: 'flex-start' }}>
                 <div>
                   <div className="xs muted">Tema {ui + 1}</div>
@@ -56,6 +59,7 @@ export function AcademyPage() {
                   )
                 })}
               </ol>
+            </div>
             </div>
           )
         })}

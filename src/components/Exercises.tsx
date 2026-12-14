@@ -9,6 +9,7 @@ import { FirstTradeEx, ClassifyTradingEx, ClassifyExpectationsEx, ClassifyAssets
 import { ClassifyStockNewsEx, IndexBasketEx, EtfCostsEx, ClassifyWaitEx, FxPairEx, ClassifyCommoditiesEx, ClassifyCryptoSafetyEx, ClassifyFactOpinionEx, SessionClockEx, CorrelationRiskEx, EsmaLimitsEx, OrderRoutineEx } from './Exercises3'
 import { CandleBuilderEx, TimeframesEx, TrendSpotEx, RandomOrRealEx, SrLevelsEx, ClassifyBreakoutEx, ClassifyVolumeEx, ClassifyFearEx, MovingAverageEx, RsiLabEx, AtrStopEx, ClassifyIndicatorsEx } from './Exercises4'
 import { InflationCalcEx, PerCalcEx, ClassifyRatesEx, ClassifyCycleEx, ClassifyNewsEx, ClassifyCalendarEx, ClassifySentimentEx, ScenarioBuilderEx } from './Exercises5'
+import { CoinFlipsEx, SampleSizeEx, OverfitLabEx, ClassifyJudgmentEx, ClassifyRulesEx, PlanPageEx, JournalReviewEx, ReadyCheckEx, FutureLetterEx } from './Exercises6'
 
 // Ejercicios interactivos incrustados en las lecciones. Todos usan el motor de cálculo probado.
 
@@ -23,6 +24,7 @@ export function Exercise({ id }: { id: ExerciseId }) {
     'candle-builder': CandleBuilderEx, 'timeframes': TimeframesEx, 'trend-spot': TrendSpotEx, 'random-or-real': RandomOrRealEx, 'sr-levels': SrLevelsEx, 'classify-breakout': ClassifyBreakoutEx,
     'classify-volume': ClassifyVolumeEx, 'classify-fear': ClassifyFearEx, 'moving-average': MovingAverageEx, 'rsi-lab': RsiLabEx, 'atr-stop': AtrStopEx, 'classify-indicators': ClassifyIndicatorsEx,
     'inflation-calc': InflationCalcEx, 'classify-rates': ClassifyRatesEx, 'classify-cycle': ClassifyCycleEx, 'classify-news': ClassifyNewsEx, 'per-calc': PerCalcEx, 'classify-calendar': ClassifyCalendarEx, 'classify-sentiment': ClassifySentimentEx, 'scenario-builder': ScenarioBuilderEx,
+    'coin-flips': CoinFlipsEx, 'sample-size': SampleSizeEx, 'overfit-lab': OverfitLabEx, 'classify-judgment': ClassifyJudgmentEx, 'classify-rules': ClassifyRulesEx, 'plan-page': PlanPageEx, 'journal-review': JournalReviewEx, 'ready-check': ReadyCheckEx, 'future-letter': FutureLetterEx,
   }
   const C = map[id]
   return <div className="card flat" style={{ background: 'var(--bg-2)' }}><C /></div>

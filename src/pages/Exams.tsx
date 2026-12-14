@@ -52,7 +52,7 @@ function ExamConfig({ onStart }: { onStart: (c: { qs: Question[]; mode: ExamAtte
       <div className="card stack">
         <h2>Configura tu examen</h2>
         <div className="small muted">Área</div>
-        <div className="row">{['todas', 'inicio', 'psicologia', 'riesgo', 'fundamentos', 'mercados', 'tecnico', 'fundamental'].map(a => <button key={a} className="chip" aria-pressed={area === a} onClick={() => setArea(a)}>{a === 'todas' ? 'Todas' : AREA_LABEL[a]}</button>)}</div>
+        <div className="row">{['todas', 'inicio', 'psicologia', 'riesgo', 'fundamentos', 'mercados', 'tecnico', 'fundamental', 'cuantitativo', 'avanzado'].map(a => <button key={a} className="chip" aria-pressed={area === a} onClick={() => setArea(a)}>{a === 'todas' ? 'Todas' : AREA_LABEL[a]}</button>)}</div>
         <div className="small muted">Dificultad</div>
         <div className="row">{([0, 1, 2, 3] as const).map(d => <button key={d} className="chip" aria-pressed={difficulty === d} onClick={() => setDifficulty(d)}>{['Mixta', 'Básica', 'Media', 'Alta'][d]}</button>)}</div>
         <div className="small muted">Tipos de pregunta</div>

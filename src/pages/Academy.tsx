@@ -66,6 +66,7 @@ export function AcademyPage() {
           )
         })}
       </div>
+      {MODULES.some(m => m.status === 'pendiente') && <>
       <h2 className="mt">Próximos niveles</h2>
       <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))' }}>
         {MODULES.filter(m => m.status === 'pendiente').map(m => (
@@ -76,6 +77,7 @@ export function AcademyPage() {
           </a>
         ))}
       </div>
+      </>}
     </div>
   )
 }

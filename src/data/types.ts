@@ -28,6 +28,7 @@ export type ExerciseId =
   | 'candle-builder' | 'timeframes' | 'trend-spot' | 'random-or-real' | 'sr-levels' | 'classify-breakout'
   | 'classify-volume' | 'classify-fear' | 'moving-average' | 'rsi-lab' | 'atr-stop' | 'classify-indicators'
   | 'inflation-calc' | 'classify-rates' | 'classify-cycle' | 'classify-news' | 'per-calc' | 'classify-calendar' | 'classify-sentiment' | 'scenario-builder'
+  | 'coin-flips' | 'sample-size' | 'overfit-lab' | 'classify-judgment' | 'classify-rules' | 'plan-page' | 'journal-review' | 'ready-check' | 'future-letter'
 
 export interface Lesson {
   id: string

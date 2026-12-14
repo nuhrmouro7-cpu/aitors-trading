@@ -27,3 +27,8 @@
 - Nivel 3 «Leer gráficos»: 12 lecciones en 3 temas, con 12 ejercicios sobre gráficos de velas (construir una vela, zoom de temporalidades, tendencia o rango, ¿real o azar?, encontrar el soporte, media móvil, RSI, stop con ATR…).
 - Indicadores (media, RSI, ATR) con definiciones canónicas y tests.
 - Nivel 4 «Economía y noticias»: 8 lecciones en 2 temas con 8 ejercicios (inflación y poder de compra, PER de dos empresas, efectos de los tipos, escenarios…).
+
+## 0.5.0 · 14-dic-2026
+- Niveles 5 «Pensar con datos» y 6 «Tu propio plan»: curso completo con 66 lecciones.
+- 9 ejercicios nuevos (monedas y ventaja, diez personas con la misma estrategia, la media "mágica" y el sobreajuste, plan en una página y carta al trader que quiero ser, que se guardan en el cuaderno…).
+- Guía «Por dónde empezar» abajo a la derecha, con 5 pasos que se marcan solos (minimizable).

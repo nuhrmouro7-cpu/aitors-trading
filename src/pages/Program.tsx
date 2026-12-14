@@ -88,7 +88,7 @@ export function ProgramPage() {
           <div className="row between small"><span>Esta semana</span><b className="num">{Math.min(st.doneThisWeek, st.perWeek)} de {st.perWeek}</b></div>
           <Progress value={Math.min(1, st.doneThisWeek / st.perWeek)} label="Avance de la semana" />
           <div className={'callout small ' + status.tone}><p>{status.text}</p></div>
-          <p className="xs muted" style={{ margin: 0 }}>A este ritmo terminarías el curso completo (unas {COURSE_TARGET_LESSONS} lecciones; {ROUTE.length} ya publicadas) hacia el <b>{date(st.finish.toISOString())}</b>.</p>
+          <p className="xs muted" style={{ margin: 0 }}>A este ritmo terminarías el curso completo ({ROUTE.length >= COURSE_TARGET_LESSONS ? `${ROUTE.length} lecciones` : `unas ${COURSE_TARGET_LESSONS} lecciones; ${ROUTE.length} ya publicadas`}) hacia el <b>{date(st.finish.toISOString())}</b>.</p>
         </div>
       </div>
 

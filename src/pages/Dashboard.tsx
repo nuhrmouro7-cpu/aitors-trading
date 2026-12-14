@@ -1,3 +1,4 @@
+import { DailyTalkReminder } from './Academy'
 import { useMemo, useState } from 'react'
 import { useStore, setState } from '../lib/store'
 import { accountMetrics, academicProgress, disciplineSummary, weekKey } from '../lib/selectors'
@@ -60,6 +61,8 @@ export function Dashboard() {
       </div>
     ),
     'next-lesson': () => (
+      <div>
+      <DailyTalkReminder />
       <div className="card" style={{ background: 'linear-gradient(120deg, var(--card-2), var(--card))' }}>
         {next ? (
           <div className="row between">
@@ -78,6 +81,7 @@ export function Dashboard() {
             <p><b>Primero, la evaluación inicial (5 min).</b> Sirve para adaptar la ruta a tu nivel real. <a href={href('/evaluacion-inicial')}>Hacer la evaluación →</a></p>
           </div>
         )}
+      </div>
       </div>
     ),
     equity: () => (

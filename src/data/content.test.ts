@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { LESSONS, QUESTION_BANK, ROUTE } from './academy'
+import { LESSONS, QUESTION_BANK, ROUTE, UNITS } from './academy'
 import { GLOSSARY, getTerm } from './glossary'
 import { probLosingStreak } from '../lib/risk'
 
@@ -35,9 +35,12 @@ describe('contenido académico', () => {
       expect(q.explanation, q.id).toBeTruthy()
     }
   })
-  it('la ruta empieza por la lección 0 y después psicología', () => {
+  it('la ruta incluye cada lección una vez, empieza por la lección 0 e intercala la psicología', () => {
     expect(ROUTE[0]).toBe('ini-palabras-basicas')
-    expect(ROUTE[1]).toBe('psi-decision-resultado')
+    expect([...ROUTE].sort()).toEqual(LESSONS.map(l => l.id).sort())
+    const isPsy = (id: string) => LESSONS.find(l => l.id === id)!.module === 'psicologia'
+    for (let i = 1; i < ROUTE.length; i++) expect(isPsy(ROUTE[i]) && isPsy(ROUTE[i - 1]), ROUTE[i]).toBe(false)
+    for (const u of UNITS) expect(u.lessons.some(isPsy), u.title).toBe(true)
   })
   it('las cifras citadas en las lecciones son correctas', () => {
     // psi-revenge-rachas: "alrededor del 80 %" de racha ≥ 5 en 100 con 50 %

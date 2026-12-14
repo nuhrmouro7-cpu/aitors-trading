@@ -4,7 +4,7 @@ import { RISK_LESSONS } from './lessons-risk'
 import { FUND_LESSONS } from './lessons-fund'
 import { INTRO_LESSONS } from './lessons-intro'
 
-// Ruta pedagógica recomendada (especificación §08): primeros pasos → psicología → riesgo → fundamentos → …
+// Bloques por materia. El orden de estudio lo marca UNITS (más abajo).
 export const MODULES: Module[] = [
   { id: 'inicio', title: 'Empieza aquí', level: 'Lección 0', priority: 0, status: 'disponible', description: 'Diez minutos para conocer las palabras básicas que vas a oír durante todo el curso.' },
   { id: 'psicologia', title: 'Psicología y disciplina', level: 'Prioridad 1', priority: 1, status: 'disponible', description: 'La base de todo: decisiones bajo incertidumbre, sesgos, rachas y un plan de disciplina medible.' },
@@ -26,8 +26,26 @@ export function lessonsOf(moduleId: string): Lesson[] { return LESSONS.filter(l 
 
 export function moduleOf(id: string): Module | undefined { return MODULES.find(m => m.id === id) }
 
-/** Orden pedagógico: lecciones de los módulos por prioridad. */
-export const ROUTE: string[] = [...MODULES].sort((a, b) => a.priority - b.priority).flatMap(m => lessonsOf(m.id).map(l => l.id))
+/**
+ * Ruta del curso por temas. La psicología va intercalada: cada lección de psicología
+ * aparece justo después del contenido con el que se relaciona (decisión del usuario, 14-dic-2026).
+ */
+export interface Unit { id: string; title: string; goal: string; lessons: string[] }
+export const UNITS: Unit[] = [
+  { id: 't1', title: 'Empezar con buen pie', goal: 'Saber de qué va esto y con qué mentalidad empezar.', lessons: ['ini-palabras-basicas', 'que-es-trading', 'psi-decision-resultado'] },
+  { id: 't2', title: 'Cómo funciona el mercado', goal: 'Quién compra, quién vende, qué se negocia y con quién.', lessons: ['mercados-oferta-demanda', 'activos-derivados', 'broker-regulacion', 'psi-expectativas'] },
+  { id: 't3', title: 'Lo que cuesta operar', goal: 'Los costes que no se ven y por qué operar mucho sale caro.', lessons: ['bid-ask-spread', 'comisiones-deslizamiento', 'pips-ticks-lotes', 'psi-fomo-overtrading'] },
+  { id: 't4', title: 'Entrar y salir de una operación', goal: 'Comprar, vender, tipos de órdenes y dónde salir.', lessons: ['largos-cortos', 'tipos-ordenes', 'stop-take-profit', 'psi-aversion-perdidas'] },
+  { id: 't5', title: 'El riesgo, lo primero', goal: 'Cuánto arriesgar y cómo calcular el tamaño de cada operación.', lessons: ['riesgo-por-operacion', 'tamano-posicion', 'apalancamiento-margen', 'volatilidad-capitalizacion', 'psi-sesgos'] },
+  { id: 't6', title: 'Pensar en probabilidades', goal: 'Rachas, recuperación y qué hace que una forma de operar funcione.', lessons: ['ratio-beneficio-riesgo', 'drawdown-recuperacion', 'psi-revenge-rachas', 'esperanza-matematica', 'psi-plan-disciplina'] },
+]
+
+export const ROUTE: string[] = UNITS.flatMap(u => u.lessons)
+
+export function unitOf(lessonId: string): { unit: Unit; index: number } | undefined {
+  const index = UNITS.findIndex(u => u.lessons.includes(lessonId))
+  return index >= 0 ? { unit: UNITS[index], index } : undefined
+}
 
 export function nextLesson(completed: Record<string, string>): Lesson | undefined {
   const id = ROUTE.find(id => !completed[id])

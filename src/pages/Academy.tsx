@@ -1,6 +1,6 @@
 import { annotate } from '../data/plain'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { MODULES, lessonsOf, getLesson, ROUTE, moduleOf } from '../data/academy'
+import { MODULES, lessonsOf, getLesson, ROUTE, moduleOf, UNITS, unitOf } from '../data/academy'
 import { getTerm } from '../data/glossary'
 import type { Question } from '../data/types'
 import { setState, useStore } from '../lib/store'
@@ -10,7 +10,7 @@ import { Exercise } from '../components/Exercises'
 import { QuestionView, isCorrect, givenLabel, type Given } from '../components/Question'
 import { href, navigate } from '../lib/router'
 import { usePageContext } from '../lib/pageContext'
-import { date, uid, pct } from '../lib/format'
+import { date, uid, pct, dayKey } from '../lib/format'
 import { NotFound } from './Pending'
 import { ListenButton } from '../components/Speech'
 
@@ -19,35 +19,69 @@ export function AcademyPage() {
   const completed = useStore(s => s.academy.completed)
   const onboarding = useStore(s => s.profile.onboarding)
   const nextId = ROUTE.find(id => !completed[id])
+  const doneTotal = ROUTE.filter(id => completed[id]).length
   return (
     <div>
-      <PageHead eyebrow="Formación" title="Aitors Academy" actions={nextId && <a className="btn primary" href={href(`/academia/leccion/${nextId}`)}><Icon name="play" /> Continuar la ruta</a>}>
-        Ruta recomendada: primero psicología y gestión de riesgos, después fundamentos. Puedes moverte libremente, pero el orden importa.
+      <PageHead eyebrow="Formación · Nivel 1" title="Aitors Academy" actions={nextId && <a className="btn primary" href={href(`/academia/leccion/${nextId}`)}><Icon name="play" /> Continuar</a>}>
+        Curso por temas. La psicología va dentro de cada tema, justo después de lo que acabas de aprender. {doneTotal} de {ROUTE.length} lecciones hechas.
       </PageHead>
+      <DailyTalkReminder />
       {!onboarding && <div className="callout mb"><p>Haz la <a href={href('/evaluacion-inicial')}>evaluación inicial</a> para adaptar la ruta a tu nivel.</p></div>}
       <div className="stack">
-        {MODULES.map((m, i) => {
-          const ls = lessonsOf(m.id)
-          const done = ls.filter(l => completed[l.id]).length
+        {UNITS.map((u, ui) => {
+          const done = u.lessons.filter(id => completed[id]).length
           return (
-            <a key={m.id} className="card" href={href(`/academia/modulo/${m.id}`)} style={{ color: 'inherit', textDecoration: 'none', display: 'block' }}>
-              <div className="row between">
-                <div className="row" style={{ gap: 14, flex: 1, minWidth: 0 }}>
-                  <div className="badge blue" style={{ fontSize: '.8rem' }}>{i + 1}</div>
-                  <div style={{ minWidth: 0 }}>
-                    <div className="xs muted">{m.level}</div>
-                    <h2 style={{ margin: 0 }}>{m.title}</h2>
-                    <div className="small muted">{m.description}</div>
-                  </div>
+            <div key={u.id} className="card">
+              <div className="row between" style={{ alignItems: 'flex-start' }}>
+                <div>
+                  <div className="xs muted">Tema {ui + 1}</div>
+                  <h2 style={{ margin: 0 }}>{u.title}</h2>
+                  <div className="small muted">{u.goal}</div>
                 </div>
-                {m.status === 'disponible'
-                  ? <div style={{ width: 180 }}><div className="small muted num" style={{ textAlign: 'right' }}>{done}/{ls.length} lecciones</div><Progress value={ls.length ? done / ls.length : 0} label={m.title} /></div>
-                  : <span className="badge amber">Pendiente · {m.pendingTopics?.length} temas</span>}
+                <div style={{ width: 140 }}><div className="small muted num" style={{ textAlign: 'right' }}>{done}/{u.lessons.length}</div><Progress value={done / u.lessons.length} label={u.title} /></div>
               </div>
-            </a>
+              <ol className="unit-list">
+                {u.lessons.map(id => {
+                  const l = getLesson(id)!
+                  const psy = l.module === 'psicologia'
+                  return (
+                    <li key={id} className={(completed[id] ? 'done ' : '') + (id === nextId ? 'next' : '')}>
+                      <a href={href(`/academia/leccion/${id}`)}>
+                        <Icon name={completed[id] ? 'check' : psy ? 'brain' : 'book'} />
+                        <span>{l.title}</span>
+                        {psy && <span className="badge psy">Psicología</span>}
+                        <span className="xs muted" style={{ marginLeft: 'auto' }}>{id === nextId ? 'Siguiente' : `${l.minutes} min`}</span>
+                      </a>
+                    </li>
+                  )
+                })}
+              </ol>
+            </div>
           )
         })}
       </div>
+      <h2 className="mt">Próximos niveles</h2>
+      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))' }}>
+        {MODULES.filter(m => m.status === 'pendiente').map(m => (
+          <a key={m.id} className="card" href={href(`/academia/modulo/${m.id}`)} style={{ color: 'inherit', textDecoration: 'none' }}>
+            <div className="xs muted">{m.level}</div>
+            <h3 style={{ margin: '2px 0' }}>{m.title.replace(/^Nivel \d · /, '')}</h3>
+            <span className="badge amber">En preparación</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/** Paso fijo antes de estudiar: la charla diaria, si hoy no se ha hecho. */
+export function DailyTalkReminder() {
+  const last = useStore(s => s.psychology.checkins[0]?.date)
+  if (last && dayKey(new Date(last)) === dayKey(new Date())) return null
+  return (
+    <div className="callout mb row between" style={{ alignItems: 'center' }}>
+      <p style={{ margin: 0 }}><b>Antes de estudiar: charla de 1 minuto.</b> Cómo estás hoy, qué te frena y qué quieres conseguir.</p>
+      <a className="btn sm primary" href={href('/psicologia/chequeo')}><Icon name="brain" /> Empezar la charla</a>
     </div>
   )
 }
@@ -130,7 +164,7 @@ export function LessonPage({ id }: { id: string }) {
   return (
     <article className="prose" style={{ maxWidth: 900 }}>
       <div className="row small"><a href={href('/academia')}>Academia</a><span className="muted">/</span><a href={href(`/academia/modulo/${mod.id}`)}>{mod.title}</a></div>
-      <PageHead eyebrow={`${mod.title} · ${l.minutes} min`} title={l.title} actions={<FavButton fav={{ type: 'lesson', id: l.id }} />} />
+      <PageHead eyebrow={`${unitOf(l.id) ? `Tema ${unitOf(l.id)!.index + 1} · ${unitOf(l.id)!.unit.title}` : mod.title}${l.module === 'psicologia' ? ' · Psicología' : ''} · ${l.minutes} min`} title={l.title} actions={<FavButton fav={{ type: 'lesson', id: l.id }} />} />
       <div className="callout"><p><b>Objetivo:</b> {objectiveN}</p></div>
       {completedAt && <p className="small pos mt-s"><Icon name="check" /> Completada el {date(completedAt)}{quiz ? ` · comprobación: ${quiz.correct}/${quiz.total}` : ''}</p>}
       <div className="row between mt-s">

@@ -12,3 +12,4 @@
 - Lecciones paso a paso con pregunta rápida y lectura en voz alta.
 - "Preguntar a Claude" abre Claude con la cuenta del usuario y la pregunta ya escrita (sin coste extra).
 - Chat dentro de la web preparado pero desactivado (opcional, de pago por uso; ver CHAT_SETUP).
+- Academia por temas con la psicología intercalada y charla diaria como paso fijo antes de estudiar.

@@ -1,3 +1,4 @@
+import { DailyTalk } from '../components/DailyTalk'
 import { useMemo, useState } from 'react'
 import { setState, useStore } from '../lib/store'
 import { PageHead, Tabs, Empty, toast, NumField, confirmDialog } from '../components/ui'
@@ -11,7 +12,7 @@ import type { Checkin, Emotion } from '../lib/types'
 
 type Tab = 'inicio' | 'chequeo' | 'checklist' | 'impulsos' | 'plan' | 'escenarios' | 'reflexion' | 'historial'
 const TABS: { id: Tab; label: string }[] = [
-  { id: 'inicio', label: 'Centro' }, { id: 'chequeo', label: 'Chequeo emocional' }, { id: 'checklist', label: 'Checklist antes de operar' },
+  { id: 'inicio', label: 'Centro' }, { id: 'chequeo', label: 'Charla diaria' }, { id: 'checklist', label: 'Checklist antes de operar' },
   { id: 'impulsos', label: 'Registro de impulsos' }, { id: 'plan', label: 'Plan de disciplina' }, { id: 'escenarios', label: 'Situaciones difíciles' },
   { id: 'reflexion', label: 'Reflexión tras pérdidas' }, { id: 'historial', label: 'Diario emocional' },
 ]
@@ -99,6 +100,8 @@ function Slider({ label, value, onChange, low, high }: { label: string; value: n
 }
 
 function CheckinTool() {
+  const [mode, setMode] = useState<'charla' | 'barras'>('charla')
+  const [talkKey, setTalkKey] = useState(0)
   const [v, setV] = useState({ sleep: 3, stress: 2, mood: 3, energy: 3, focus: 3 })
   const [emotions, setEmotions] = useState<Emotion[]>([])
   const [note, setNote] = useState('')
@@ -109,9 +112,24 @@ function CheckinTool() {
     const c: Checkin = { id: uid('c'), date: new Date().toISOString(), ...v, emotions, note, advice: r.level }
     setState(s => ({ ...s, psychology: { ...s.psychology, checkins: [c, ...s.psychology.checkins] } }))
   }
+  const onTalkDone = (c: Checkin) => {
+    const r = adviceFor(c)
+    setResult(r)
+    setState(s => ({ ...s, psychology: { ...s.psychology, checkins: [{ ...c, advice: r.level }, ...s.psychology.checkins] } }))
+  }
   return (
     <div className="grid g2">
+      {mode === 'charla' ? (
+        <div className="stack">
+          <DailyTalk key={talkKey} onDone={onTalkDone} />
+          <div className="row small">
+            {result && <button className="btn ghost sm" onClick={() => { setResult(null); setTalkKey(k => k + 1) }}>Empezar otra charla</button>}
+            <button className="btn ghost sm" onClick={() => setMode('barras')}>Prefiero la versión rápida con barras</button>
+          </div>
+        </div>
+      ) : (
       <div className="card stack">
+        <button className="btn ghost sm" style={{ alignSelf: 'flex-start' }} onClick={() => setMode('charla')}>← Volver a la charla</button>
         <h2>¿Cómo llegas a esta sesión?</h2>
         <Slider label="Sueño" value={v.sleep} onChange={x => setV({ ...v, sleep: x })} low="Muy poco" high="Muy bien" />
         <Slider label="Estrés" value={v.stress} onChange={x => setV({ ...v, stress: x })} low="Nada" high="Mucho" />
@@ -123,9 +141,10 @@ function CheckinTool() {
         <label className="field">Nota (opcional)<textarea rows={2} value={note} onChange={e => setNote(e.target.value)} /></label>
         <button className="btn primary" onClick={save}>Registrar chequeo</button>
       </div>
+      )}
       <div className="card stack">
         <h2>Recomendación</h2>
-        {!result ? <Empty icon="brain" title="Completa el chequeo">La recomendación se basa en reglas sencillas y transparentes, no en un diagnóstico.</Empty> : (
+        {!result ? <Empty icon="brain" title="Cuando termines la charla, aquí verás mi consejo para hoy">Se basa en reglas sencillas (sueño, estrés, emociones), no es un diagnóstico.</Empty> : (
           <>
             <div className={'callout ' + (result.level === 'ok' ? 'ok' : result.level === 'precaucion' ? 'warn' : 'danger')}>
               <p><b>{result.level === 'ok' ? 'Puedes practicar siguiendo tu plan.' : result.level === 'precaucion' ? 'Practica con precaución: reduce la sesión y sigue el checklist al pie de la letra.' : 'Te recomendamos no operar hoy. Haz una sesión solo de estudio o descansa.'}</b></p>

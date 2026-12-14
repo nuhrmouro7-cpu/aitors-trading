@@ -1,5 +1,5 @@
 import { annotate } from '../data/plain'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { MODULES, lessonsOf, getLesson, ROUTE, moduleOf } from '../data/academy'
 import { getTerm } from '../data/glossary'
 import type { Question } from '../data/types'
@@ -12,6 +12,7 @@ import { href, navigate } from '../lib/router'
 import { usePageContext } from '../lib/pageContext'
 import { date, uid, pct } from '../lib/format'
 import { NotFound } from './Pending'
+import { ListenButton } from '../components/Speech'
 
 export function AcademyPage() {
   usePageContext({ section: 'Aitors Academy' })
@@ -88,6 +89,8 @@ export function LessonPage({ id }: { id: string }) {
   usePageContext({ section: 'Lección', detail: l?.title })
   const completedAt = useStore(s => s.academy.completed[id])
   const quiz = useStore(s => s.academy.quiz[id])
+  const [view, setView] = useState<'pasos' | 'todo'>(() => (localStorage.getItem('aitors:lesson-view') as 'pasos' | 'todo') || 'pasos')
+  useEffect(() => { localStorage.setItem('aitors:lesson-view', view) }, [view])
   useEffect(() => { if (l) setState(s => s.academy.lastLesson === id ? s : ({ ...s, academy: { ...s.academy, lastLesson: id } })) }, [id, l])
   if (!l) return <NotFound />
   const idx = ROUTE.indexOf(l.id)
@@ -99,6 +102,26 @@ export function LessonPage({ id }: { id: string }) {
   const seen = new Set<number>()
   const t = (text: string) => annotate(text, seen).map((p, i) => typeof p === 'string' ? p : <span key={i}>{p.text} <span className="plain-def">({p.plain})</span></span>)
 
+  const objectiveN = t(l.objective)
+  const simpleN = l.simple.map(t)
+  const exampleN = l.example.body.map(t)
+  const caseN = l.caseStudy?.body.map(t)
+  const mistakesN = l.mistakes.map(t)
+  const summaryN = l.summary.map(t)
+  const technicalN = l.technical.map(t)
+  const quick = l.questions.find(q => q.type === 'tf' || q.type === 'mc')
+
+  const cards: { key: string; icon: string; title: string; speak: string; body: ReactNode }[] = [
+    ...l.simple.map((p, i) => ({ key: 's' + i, icon: 'book', title: `Explicación · ${i + 1} de ${l.simple.length}`, speak: p, body: <p className="lead-p">{simpleN[i]}</p> })),
+    ...(quick ? [{ key: 'q', icon: 'check', title: 'Pregunta rápida', speak: quick.prompt, body: <QuickQuestion key={l.id} q={{ ...quick, area: l.module, lesson: l.id }} /> }] : []),
+    { key: 'e', icon: 'info', title: `Ejemplo: ${l.example.title}`, speak: l.example.body.join(' '), body: <>{exampleN.map((p, i) => <p key={i}>{p}</p>)}</> },
+    ...(l.exercise ? [{ key: 'x', icon: 'calc', title: 'Ahora tú: ejercicio', speak: 'Ejercicio interactivo. Prueba a cambiar los valores y mira qué pasa.', body: <Exercise id={l.exercise} /> }] : []),
+    ...(l.caseStudy && caseN ? [{ key: 'c', icon: 'info', title: `Caso real: ${l.caseStudy.title}`, speak: l.caseStudy.body.join(' '), body: <>{caseN.map((p, i) => <p key={i}>{p}</p>)}</> }] : []),
+    { key: 'm', icon: 'alert', title: 'Errores que debes evitar', speak: l.mistakes.join('. '), body: <ul>{mistakesN.map((m, i) => <li key={i}>{m}</li>)}</ul> },
+    { key: 'r', icon: 'list', title: 'Lo que te tienes que llevar', speak: l.summary.join('. '), body: <ul>{summaryN.map((m, i) => <li key={i}>{m}</li>)}</ul> },
+  ]
+  const wholeText = [l.objective, ...l.simple, 'Ejemplo. ' + l.example.title, ...l.example.body, 'Resumen.', ...l.summary].join(' ')
+
   const complete = () => {
     setState(s => ({ ...s, academy: { ...s.academy, completed: { ...s.academy.completed, [l.id]: new Date().toISOString() } } }))
     toast('Lección completada')
@@ -108,20 +131,29 @@ export function LessonPage({ id }: { id: string }) {
     <article className="prose" style={{ maxWidth: 900 }}>
       <div className="row small"><a href={href('/academia')}>Academia</a><span className="muted">/</span><a href={href(`/academia/modulo/${mod.id}`)}>{mod.title}</a></div>
       <PageHead eyebrow={`${mod.title} · ${l.minutes} min`} title={l.title} actions={<FavButton fav={{ type: 'lesson', id: l.id }} />} />
-      <div className="callout"><p><b>Objetivo:</b> {t(l.objective)}</p></div>
+      <div className="callout"><p><b>Objetivo:</b> {objectiveN}</p></div>
       {completedAt && <p className="small pos mt-s"><Icon name="check" /> Completada el {date(completedAt)}{quiz ? ` · comprobación: ${quiz.correct}/${quiz.total}` : ''}</p>}
+      <div className="row between mt-s">
+        <div className="row" role="group" aria-label="Forma de ver la lección">
+          <button className="chip" aria-pressed={view === 'pasos'} onClick={() => setView('pasos')}>Paso a paso</button>
+          <button className="chip" aria-pressed={view === 'todo'} onClick={() => setView('todo')}>Todo seguido</button>
+        </div>
+        {view === 'todo' && <ListenButton text={wholeText} label="Escuchar la lección" />}
+      </div>
 
-      <section className="lesson-section"><h2><Icon name="book" /> Explicación</h2>{l.simple.map((p, i) => <p key={i}>{t(p)}</p>)}</section>
-      <section className="lesson-section card"><h2><Icon name="info" /> Ejemplo: {l.example.title}</h2>{l.example.body.map((p, i) => <p key={i}>{t(p)}</p>)}</section>
-      {l.exercise && <section className="lesson-section"><h2><Icon name="calc" /> Ejercicio interactivo</h2><Exercise id={l.exercise} /></section>}
-      {l.caseStudy && <section className="lesson-section card"><h2>Caso de estudio: {l.caseStudy.title}</h2>{l.caseStudy.body.map((p, i) => <p key={i}>{t(p)}</p>)}</section>}
-      <section className="lesson-section"><h2><Icon name="alert" /> Errores habituales</h2><ul>{l.mistakes.map((m, i) => <li key={i}>{t(m)}</li>)}</ul></section>
-      <section className="lesson-section"><h2><Icon name="list" /> Resumen</h2><ul>{l.summary.map((m, i) => <li key={i}>{t(m)}</li>)}</ul></section>
-      <details className="lesson-section card"><summary><b>Para saber más (opcional)</b> <span className="small muted">· datos, estudios y detalles; no hace falta para seguir</span></summary>{l.technical.map((p, i) => <p key={i}>{t(p)}</p>)}</details>
+      {view === 'pasos' ? <LessonSteps key={l.id} cards={cards} /> : <>
+        <section className="lesson-section"><h2><Icon name="book" /> Explicación</h2>{simpleN.map((p, i) => <p key={i}>{p}</p>)}</section>
+        <section className="lesson-section card"><h2><Icon name="info" /> Ejemplo: {l.example.title}</h2>{exampleN.map((p, i) => <p key={i}>{p}</p>)}</section>
+        {l.exercise && <section className="lesson-section"><h2><Icon name="calc" /> Ejercicio interactivo</h2><Exercise id={l.exercise} /></section>}
+        {l.caseStudy && caseN && <section className="lesson-section card"><h2>Caso de estudio: {l.caseStudy.title}</h2>{caseN.map((p, i) => <p key={i}>{p}</p>)}</section>}
+        <section className="lesson-section"><h2><Icon name="alert" /> Errores habituales</h2><ul>{mistakesN.map((m, i) => <li key={i}>{m}</li>)}</ul></section>
+        <section className="lesson-section"><h2><Icon name="list" /> Resumen</h2><ul>{summaryN.map((m, i) => <li key={i}>{m}</li>)}</ul></section>
+      </>}
+      <details className="lesson-section card"><summary><b>Para saber más (opcional)</b> <span className="small muted">· datos, estudios y detalles; no hace falta para seguir</span></summary>{technicalN.map((p, i) => <p key={i}>{p}</p>)}</details>
       <section className="lesson-section"><h2><Icon name="book" /> Glosario</h2>
         <div className="stack" style={{ gap: 6 }}>{l.glossary.map(g => { const t = getTerm(g); return t ? <div key={g} className="small"><a href={href(`/glosario?${g}`)}><b>{t.term}</b></a>: {t.def}</div> : null })}</div>
       </section>
-      <section className="lesson-section"><h2><Icon name="check" /> Preguntas de comprobación</h2>
+      <section className="lesson-section" id="preguntas"><h2><Icon name="check" /> Preguntas de comprobación</h2>
         <LessonQuiz lessonId={l.id} questions={l.questions.map(q => ({ ...q, area: l.module, lesson: l.id }))} />
       </section>
       <section className="lesson-section"><h2><Icon name="link" /> Fuentes</h2>
@@ -191,3 +223,29 @@ function NoteBox({ lessonId, lessonTitle }: { lessonId: string; lessonTitle: str
   )
 }
 
+
+function LessonSteps({ cards }: { cards: { key: string; icon: string; title: string; speak: string; body: ReactNode }[] }) {
+  const [i, setI] = useState(0)
+  const c = cards[i]
+  const last = i === cards.length - 1
+  return (
+    <section className="lesson-section card step-card" aria-live="polite">
+      <div className="row between">
+        <h2 style={{ margin: 0 }}><Icon name={c.icon} /> {c.title}</h2>
+        <ListenButton text={c.speak} />
+      </div>
+      <div className="step-dots" aria-hidden="true">{cards.map((x, k) => <span key={x.key} className={k <= i ? 'on' : ''} />)}</div>
+      <div className="step-body">{c.body}</div>
+      <div className="row between">
+        {i > 0 ? <button className="btn ghost" onClick={() => setI(i - 1)}>← Atrás</button> : <span />}
+        {!last ? <button className="btn primary" onClick={() => setI(i + 1)}>Siguiente →</button>
+          : <a className="btn primary" href="#preguntas" onClick={e => { e.preventDefault(); document.getElementById('preguntas')?.scrollIntoView({ behavior: 'smooth' }) }}>Ir a las preguntas finales ↓</a>}
+      </div>
+    </section>
+  )
+}
+
+function QuickQuestion({ q }: { q: Question }) {
+  const [given, setGiven] = useState<Given>(null)
+  return <QuestionView q={q} given={given} onAnswer={setGiven} reveal />
+}

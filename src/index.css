@@ -270,7 +270,23 @@ tbody tr:hover td { background: color-mix(in srgb, var(--card-2) 60%, transparen
 
 details.lesson-section > summary { cursor: pointer; list-style: none; padding: 2px 0; }
 details.lesson-section > summary::-webkit-details-marker { display: none; }
-details.lesson-section > summary::before { content: '▸ '; color: var(--muted, #8a94a6); }
+details.lesson-section > summary::before { content: '▸ '; color: var(--text-2); }
 details.lesson-section[open] > summary::before { content: '▾ '; }
 details.lesson-section[open] > summary { margin-bottom: 8px; }
-.plain-def { color: var(--muted, #8a94a6); font-size: .92em; }
+.plain-def { color: var(--text-2); font-size: .92em; }
+
+/* Charla diaria */
+.talk { display: flex; flex-direction: column; gap: 12px; }
+.talk-log { display: flex; flex-direction: column; gap: 8px; max-height: 420px; overflow-y: auto; padding-right: 4px; }
+.bubble { max-width: 85%; padding: 9px 13px; border-radius: 14px; line-height: 1.45; font-size: .95rem; white-space: pre-wrap; }
+.bubble.bot { align-self: flex-start; background: var(--card-2); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+.bubble.me { align-self: flex-end; background: var(--green); color: #06140d; border-bottom-right-radius: 4px; }
+.talk-input .input { background: var(--bg); border: 1px solid var(--border); color: inherit; border-radius: 10px; padding: 8px 10px; font: inherit; }
+
+/* Lección paso a paso */
+.step-card { display: flex; flex-direction: column; gap: 14px; min-height: 260px; }
+.step-body { flex: 1; font-size: 1.05rem; }
+.step-body .lead-p { font-size: 1.12rem; line-height: 1.65; }
+.step-dots { display: flex; gap: 5px; }
+.step-dots span { flex: 1; height: 4px; border-radius: 4px; background: var(--border); }
+.step-dots span.on { background: var(--green); }

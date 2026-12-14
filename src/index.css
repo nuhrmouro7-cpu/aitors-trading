@@ -64,7 +64,7 @@ code, pre { font-family: var(--mono); font-size: .88em; }
 hr { border: 0; border-top: 1px solid var(--border); margin: 1rem 0; }
 .num, .tabular { font-variant-numeric: tabular-nums; }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { *:not(.splash):not(.splash *) { transition: none !important; animation: none !important; } }
 
 /* ---------- Layout ---------- */
 .app { display: grid; grid-template-columns: var(--sidebar) 1fr; min-height: 100%; }
@@ -405,4 +405,4 @@ details.lesson-section[open] > summary { margin-bottom: 8px; }
 /* Lo de debajo aparece subiendo suavemente cuando se va la portada. */
 body.app-entering .content, body.app-entering .sidebar { animation: app-enter 1s ease-out .7s both; }
 @keyframes app-enter { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .splash-chart, .splash-btn, .splash-swipe span { animation: none; } .splash-chart g, .splash-track, .splash-chart rect { animation: none !important; opacity: 1; } .splash { transition-duration: .7s; } }
+/* La animación de la portada se mantiene aunque el sistema pida menos movimiento (petición expresa de la usuaria). */

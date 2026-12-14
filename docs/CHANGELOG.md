@@ -56,3 +56,4 @@
 - Portada en ordenador: se pasa como una diapositiva arrastrando con el ratón, con la rueda o con las flechas; efecto de telón con desenfoque y gráfico que sube.
 - Portada: fondo de velas rojas y verdes que aparecen una a una (decorativas, no son datos de mercado).
 - Portada: las velas se desplazan sin parar como un gráfico en directo (bucle sin saltos).
+- Portada: la animación funciona aunque el ordenador tenga activado "reducir animaciones"; la dirección con ?portada la muestra otra vez.

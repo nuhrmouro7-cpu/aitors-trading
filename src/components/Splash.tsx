@@ -25,6 +25,8 @@ export function Splash() {
   const startY = useRef<number | null>(null)
   const [drag, setDrag] = useState(0)
   const [state, setState] = useState<'show' | 'leaving' | 'gone'>(() => {
+    // ?portada en la dirección fuerza a verla otra vez.
+    if (/[?&]portada\b/.test(location.search)) return 'show'
     try { return sessionStorage.getItem(KEY) ? 'gone' : 'show' } catch { return 'show' }
   })
   if (state === 'gone') return null

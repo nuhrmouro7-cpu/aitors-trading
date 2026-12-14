@@ -32,3 +32,10 @@
 - Niveles 5 «Pensar con datos» y 6 «Tu propio plan»: curso completo con 66 lecciones.
 - 9 ejercicios nuevos (monedas y ventaja, diez personas con la misma estrategia, la media "mágica" y el sobreajuste, plan en una página y carta al trader que quiero ser, que se guardan en el cuaderno…).
 - Guía «Por dónde empezar» abajo a la derecha, con 5 pasos que se marcan solos (minimizable).
+
+## 0.6.0 · 14-dic-2026
+- Nuevo apartado **Mercados hoy** (`/mercados-hoy`): oro, plata, Brent, IBEX 35, S&P 500, Nasdaq 100, DAX, euro/dólar, bitcoin y ethereum con datos reales de cierre diario.
+- Cada mercado se explica de un vistazo: barra de tendencia (📈/📉/↔️), medidor de "cuánto se mueve", nivel de riesgo y semáforo de 4 comprobaciones para principiantes. Nunca da un porcentaje de "recomendación de compra".
+- Ficha de cada mercado: resumen en lenguaje sencillo, cambios (hoy, semana, mes, año), gráfico de velas con media de 50 sesiones, tamaño de posición orientativo para la cuenta de práctica y botón "Analízalo con Claude".
+- Guía "¿Cómo empiezo?" en 5 pasos y resumen de mercados en el inicio.
+- Datos: GitHub Actions los descarga cada día (Yahoo Finance; respaldo Binance y BCE/Frankfurter) en `public/data/markets.json`. Sin claves ni costes.

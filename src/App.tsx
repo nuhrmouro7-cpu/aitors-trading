@@ -31,6 +31,7 @@ import { SettingsPage } from './pages/Settings'
 import { DataPage } from './pages/Data'
 import { IntegrationsPage, DataSourcesPage, FeatureStatusPage } from './pages/System'
 import { PendingPage, NotFound, SectionsPage } from './pages/Pending'
+import { MarketsTodayPage, MarketDetailPage } from './pages/MarketsToday'
 
 type Route = [string, (p: Record<string, string>) => ReactNode]
 const ROUTES: Route[] = [
@@ -51,6 +52,8 @@ const ROUTES: Route[] = [
   ['/temporalidades', () => <TimeframesPage />],
   ['/estilos', () => <StylesPage />],
   ['/mercados', () => <MarketsPage />],
+  ['/mercados-hoy', () => <MarketsTodayPage />],
+  ['/mercados-hoy/:id', p => <MarketDetailPage id={p.id} />],
   ['/riesgos', () => <RiskPage />],
   ['/riesgos/:tool', p => <RiskPage tool={p.tool} />],
   ['/calculadoras', () => <CalculatorsPage />],

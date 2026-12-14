@@ -331,3 +331,18 @@ details.lesson-section[open] > summary { margin-bottom: 8px; }
 .guide-steps li.next a { background: color-mix(in srgb, var(--green) 12%, transparent); font-weight: 600; }
 .guide-num { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: .75rem; font-weight: 700; background: var(--bg); border: 1px solid var(--border); }
 .guide-steps li.done .guide-num { background: var(--green); color: #06140d; border-color: var(--green); }
+
+/* Mercados hoy */
+.mt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.mt-card { display: flex; flex-direction: column; gap: 14px; color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
+.mt-card:hover { border-color: var(--green); transform: translateY(-2px); }
+.mt-emoji { font-size: 1.8rem; line-height: 1; }
+.mt-bar { position: relative; height: 10px; background: var(--bg); border-radius: 6px; overflow: hidden; margin: 5px 0 3px; border: 1px solid var(--border); }
+.mt-bar-mid { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 2px; background: var(--text-3); opacity: .6; z-index: 1; }
+.mt-lights { white-space: nowrap; letter-spacing: 1px; }
+.mt-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.mt-chip { padding: 12px 14px; }
+.mt-steps { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 8px; }
+.mt-steps a { display: flex; gap: 10px; align-items: flex-start; color: inherit; text-decoration: none; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); }
+.mt-steps a:hover { border-color: var(--green); }
+@media (max-width: 700px) { .mt-chips { grid-template-columns: repeat(2, 1fr); } .mt-grid { grid-template-columns: 1fr; } }

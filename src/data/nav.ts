@@ -65,6 +65,7 @@ export const NAV: NavGroup[] = [
     { id: 'comparador-estr', label: 'Comparador de estrategias', path: '/comparador-estrategias', icon: 'compare', status: 'pendiente', phase: 5, plan: 'Comparación de métricas y curvas entre estrategias y frente a una referencia.', needs: 'Backtesting.' },
   ] },
   { id: 'practica', label: 'Práctica', items: [
+    { id: 'mercados-hoy', label: 'Mercados hoy', path: '/mercados-hoy', icon: 'chart', status: 'probada', keywords: 'oro bitcoin ibex precios datos reales hoy' },
     { id: 'simulador', label: 'Simulador de trading', path: '/simulador', icon: 'play', status: 'pendiente', phase: 6, plan: 'Cuenta de paper trading con balance, patrimonio, margen, stops, objetivos, costes e historial.', needs: 'Fuente de precios (histórica o importada).' },
     { id: 'replay', label: 'Market Replay', path: '/market-replay', icon: 'replay', status: 'pendiente', phase: 6, plan: 'Reproducción vela a vela sin ver el futuro, operaciones simuladas, anotaciones, modo aleatorio e informe final.', needs: 'Datos históricos y motor de gráficos.' },
     { id: 'entrenador', label: 'Entrenador de gráficos', path: '/entrenador', icon: 'pen', status: 'pendiente', phase: 6, plan: 'Ejercicios de lectura de gráficos sin mostrar el resultado hasta completarlos.', needs: 'Datos históricos y herramienta de dibujo.' },
@@ -115,6 +116,7 @@ export const SIMPLE_NAV: { id: string; label: string; items: { label: string; pa
     { label: 'Glosario', path: '/glosario', icon: 'list' },
   ] },
   { id: 's-practicar', label: 'Practicar', items: [
+    { label: 'Mercados hoy', path: '/mercados-hoy', icon: 'chart' },
     { label: 'Gestión de riesgos', path: '/riesgos', icon: 'shield' },
     { label: 'Calculadoras', path: '/calculadoras', icon: 'calc' },
     { label: 'Diario', path: '/diario', icon: 'journal' },

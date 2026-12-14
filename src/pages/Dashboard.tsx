@@ -1,3 +1,4 @@
+import { MarketsMini } from './MarketsToday'
 import { DailyTalkReminder } from './Academy'
 import { ProgramCard } from './Program'
 import { useMemo, useState } from 'react'
@@ -126,6 +127,7 @@ export function Dashboard() {
         <div className="grid g2">
           {[
             ['/riesgos', 'shield', 'Calculadora de riesgo'],
+            ['/mercados-hoy', 'chart', 'Mercados hoy'],
             ['/ia', 'ai', 'Aitors AI'],
             ['/examenes', 'check', 'Hacer un examen'],
             ['/diario', 'journal', 'Registrar operación'],
@@ -158,13 +160,7 @@ export function Dashboard() {
         </div>
       )
     },
-    markets: () => (
-      <div className="card">
-        <div className="card-head"><h3>Resumen de mercados</h3><span className="badge amber">Sin datos todavía</span></div>
-        <p className="small muted">Aún no hay fuente de precios conectada, así que no se muestran cotizaciones. En la fase 5 se añadirán históricos gratuitos (con fuente, fecha y retraso indicados) e importación de CSV.</p>
-        <a className="btn sm" href={href('/mercados')}><Icon name="compass" /> Explorar fichas de mercados</a>
-      </div>
-    ),
+    markets: () => <MarketsMini />,
     events: () => (
       <div className="card">
         <div className="card-head"><h3>Próximos eventos y noticias</h3><span className="badge amber">Pendiente</span></div>

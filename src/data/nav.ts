@@ -66,8 +66,8 @@ export const NAV: NavGroup[] = [
   ] },
   { id: 'practica', label: 'Práctica', items: [
     { id: 'mercados-hoy', label: 'Mercados hoy', path: '/mercados-hoy', icon: 'chart', status: 'probada', keywords: 'oro bitcoin ibex precios datos reales hoy' },
-    { id: 'simulador', label: 'Simulador de trading', path: '/simulador', icon: 'play', status: 'pendiente', phase: 6, plan: 'Cuenta de paper trading con balance, patrimonio, margen, stops, objetivos, costes e historial.', needs: 'Fuente de precios (histórica o importada).' },
-    { id: 'replay', label: 'Market Replay', path: '/market-replay', icon: 'replay', status: 'pendiente', phase: 6, plan: 'Reproducción vela a vela sin ver el futuro, operaciones simuladas, anotaciones, modo aleatorio e informe final.', needs: 'Datos históricos y motor de gráficos.' },
+    { id: 'simulador', label: 'Simulador de trading', path: '/simulador', icon: 'play', status: 'probada', keywords: 'paper trading practicar operar comprar vender cuenta de práctica' },
+    { id: 'replay', label: 'Market Replay', path: '/simulador', icon: 'replay', status: 'probada', keywords: 'replay vela a vela pasado partida' },
     { id: 'entrenador', label: 'Entrenador de gráficos', path: '/entrenador', icon: 'pen', status: 'pendiente', phase: 6, plan: 'Ejercicios de lectura de gráficos sin mostrar el resultado hasta completarlos.', needs: 'Datos históricos y herramienta de dibujo.' },
     { id: 'copy-sim', label: 'Simulador de copy trading', path: '/copy-simulador', icon: 'users', status: 'pendiente', phase: 6, plan: 'Asignaciones ficticias a perfiles de traders y análisis de consecuencias.', needs: 'Evaluador de copy trading.' },
     { id: 'riesgos', label: 'Gestión de riesgos', path: '/riesgos', icon: 'shield', status: 'probada', keywords: 'tamaño posición ruina rachas apalancamiento margen drawdown' },
@@ -117,6 +117,7 @@ export const SIMPLE_NAV: { id: string; label: string; items: { label: string; pa
   ] },
   { id: 's-practicar', label: 'Practicar', items: [
     { label: 'Mercados hoy', path: '/mercados-hoy', icon: 'chart' },
+    { label: 'Simulador', path: '/simulador', icon: 'play' },
     { label: 'Gestión de riesgos', path: '/riesgos', icon: 'shield' },
     { label: 'Calculadoras', path: '/calculadoras', icon: 'calc' },
     { label: 'Diario', path: '/diario', icon: 'journal' },

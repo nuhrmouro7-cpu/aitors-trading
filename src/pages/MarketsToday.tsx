@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
+import { useMarkets } from '../lib/marketData'
 import { PageHead } from '../components/ui'
 import { Icon } from '../components/Icon'
 import { CandleChart } from '../components/CandleChart'
@@ -10,7 +11,7 @@ import { eur, num } from '../lib/format'
 import { sma } from '../lib/indicators'
 import {
   beginnerChecks, lightOfMove, lightOfRisk, moveLabel, openInSlot, plainSummary, statsOf, toCandles, trendLabel,
-  type Light, type MarketAsset, type MarketFile, type Stats,
+  type Light, type MarketAsset, type Stats,
 } from '../lib/marketStats'
 
 /**
@@ -18,23 +19,12 @@ import {
  * (petición del usuario, 14-dic-2026). Describe lo que ha pasado; no recomienda comprar ni vender.
  */
 
-const EMOJI: Record<string, string> = { oro: '🥇', plata: '🥈', brent: '🛢️', ibex: '🇪🇸', sp500: '🇺🇸', nasdaq: '💻', dax: '🇩🇪', eurusd: '💶', bitcoin: '₿', ethereum: '◆' }
+export const EMOJI: Record<string, string> = { oro: '🥇', plata: '🥈', brent: '🛢️', ibex: '🇪🇸', sp500: '🇺🇸', nasdaq: '💻', dax: '🇩🇪', eurusd: '💶', bitcoin: '₿', ethereum: '◆' }
 const COLOR: Record<Light, string> = { verde: 'var(--green)', ambar: 'var(--amber)', rojo: 'var(--red)' }
 const DOT: Record<Light, string> = { verde: '🟢', ambar: '🟡', rojo: '🔴' }
 
-let cache: Promise<MarketFile | null> | null = null
-function loadMarkets(): Promise<MarketFile | null> {
-  if (!cache) cache = fetch('./data/markets.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() as Promise<MarketFile> : null).catch(() => null)
-  return cache
-}
-function useMarkets() {
-  const [data, setData] = useState<MarketFile | null | undefined>(undefined)
-  useEffect(() => { let alive = true; loadMarkets().then(d => { if (alive) setData(d) }); return () => { alive = false } }, [])
-  return data
-}
-
-const fmtPrice = (a: MarketAsset, v: number) => a.id === 'eurusd' ? num(v, 4) : v >= 1000 ? num(v, 0) : num(v, 2)
-const fmtDate = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })
+export const fmtPrice = (a: MarketAsset, v: number) => a.id === 'eurusd' ? num(v, 4) : v >= 1000 ? num(v, 0) : num(v, 2)
+export const fmtDate = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })
 const signed = (v: number, d = 1) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${num(Math.abs(v), d)} %`
 
 /** La tendencia se pinta por dirección (no por "bueno/malo"): verde sube, rojo baja, gris de lado. */
@@ -189,7 +179,7 @@ export function MarketDetailPage({ id }: { id: string }) {
       <div className="card mt stack">
         <h3 style={{ margin: 0 }}>Si lo practicas en tu cuenta de práctica</h3>
         <p className="small" style={{ margin: 0 }}>Con tu cuenta de {eur(capital, 0)} y el stop a 2 veces su movimiento diario normal ({fmtPrice(a, stopDist)}), así quedaría el tamaño para arriesgar siempre lo mismo:</p>
-        <label className="field" style={{ maxWidth: 360 }}>Riesgo por operación: <b className="num">{num(risk, 2)} %</b> ({eur(riskEur, 0)})<input type="range" min={0.25} max={2} step={0.25} value={risk} onChange={e => setRisk(Number(e.target.value))} /></label>
+        <label className="field" style={{ maxWidth: 360 }}><span>Riesgo por operación: <b className="num">{num(risk, 2)} %</b> ({eur(riskEur, 0)})</span><input type="range" min={0.25} max={2} step={0.25} value={risk} onChange={e => setRisk(Number(e.target.value))} /></label>
         <div className="grid g3">
           <div><div className="xs muted">Distancia del stop</div><b className="num">{fmtPrice(a, stopDist)}</b></div>
           <div><div className="xs muted">Cantidad</div><b className="num" style={{ fontSize: '1.2rem' }}>{num(units, units < 10 ? 3 : 1)}</b> <span className="xs muted">unidades</span></div>

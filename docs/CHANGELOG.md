@@ -39,3 +39,12 @@
 - Ficha de cada mercado: resumen en lenguaje sencillo, cambios (hoy, semana, mes, año), gráfico de velas con media de 50 sesiones, tamaño de posición orientativo para la cuenta de práctica y botón "Analízalo con Claude".
 - Guía "¿Cómo empiezo?" en 5 pasos y resumen de mercados en el inicio.
 - Datos: GitHub Actions los descarga cada día (Yahoo Finance; respaldo Binance y BCE/Frankfurter) en `public/data/markets.json`. Sin claves ni costes.
+
+## 0.7.0 · 14-dic-2026
+- **Simulador** (`/simulador`) con precios reales y la cuenta de práctica:
+  - "Practicar con el pasado": partida vela a vela sobre un día real sin decir la fecha (Market Replay).
+  - "Con el precio de hoy": operaciones al último cierre que se resuelven solas con los datos de cada día.
+  - Stop obligatorio, objetivo, riesgo en % con aviso si supera el plan, costes aproximados y conversión $→€.
+  - Resultado en € y en R explicado, "¿cómo te has sentido?" y guardado en el diario. "Mis resultados" con estadísticas.
+- **Nota sobre 10** en las preguntas de cada lección, en los exámenes y en la evaluación inicial: etiqueta (Fatal, Mal, Regular, Bien, Muy bien, Perfecto), qué ha fallado, la respuesta correcta con su explicación y lecciones para repasar.
+- **Borrar y repetir**: repetir una lección desde cero, repetir las preguntas o un examen, borrar intentos del historial, borrar y repetir la charla diaria, borrar operaciones del simulador o empezar la cuenta de práctica de cero.

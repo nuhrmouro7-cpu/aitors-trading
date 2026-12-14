@@ -1,10 +1,11 @@
 import type { Candle } from '../lib/indicators'
 
 /** Gráfico de velas sencillo en SVG para los ejercicios (sin librerías externas). */
-export function CandleChart({ candles, lines = [], level, volume = false, height = 240, ariaLabel, format = (v: number) => v.toFixed(2) }: {
+export function CandleChart({ candles, lines = [], level, levels = [], volume = false, height = 240, ariaLabel, format = (v: number) => v.toFixed(2) }: {
   candles: Candle[]
   lines?: { values: number[]; color: string; name: string }[]
   level?: { value: number; label: string; color?: string }
+  levels?: { value: number; label: string; color: string }[]
   volume?: boolean
   height?: number
   ariaLabel: string
@@ -15,6 +16,7 @@ export function CandleChart({ candles, lines = [], level, volume = false, height
   const H = height, B = 10 + volH
   const all = candles.flatMap(k => [k.h, k.l]).concat(lines.flatMap(l => l.values.filter(Number.isFinite)))
   if (level) all.push(level.value)
+  for (const lv of levels) all.push(lv.value)
   let min = Math.min(...all), max = Math.max(...all)
   const pad = (max - min) * 0.06 || 1
   min -= pad; max += pad
@@ -47,6 +49,7 @@ export function CandleChart({ candles, lines = [], level, volume = false, height
         const pts = l.values.map((v, i) => Number.isFinite(v) ? `${x(i)},${y(v)}` : null).filter(Boolean).join(' ')
         return <polyline key={l.name} points={pts} fill="none" stroke={l.color} strokeWidth={2} />
       })}
+      {levels.map(lv => <g key={lv.label}><line x1={L} x2={W - R} y1={y(lv.value)} y2={y(lv.value)} stroke={lv.color} strokeWidth={1.6} strokeDasharray="6 4" /><text x={L + 4} y={y(lv.value) - 5} fontSize="11" fontWeight="600" fill={lv.color}>{lv.label}</text></g>)}
       {level && <g><line x1={L} x2={W - R} y1={y(level.value)} y2={y(level.value)} stroke={level.color ?? 'var(--amber, #f5b942)'} strokeWidth={1.6} strokeDasharray="6 4" /><text x={L + 4} y={y(level.value) - 5} fontSize="11" fill={level.color ?? 'var(--amber, #f5b942)'}>{level.label}</text></g>}
     </svg>
   )

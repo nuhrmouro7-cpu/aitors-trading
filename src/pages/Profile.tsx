@@ -1,10 +1,11 @@
+import { fmtScore, grade10 } from '../lib/grade'
 import { useState } from 'react'
 import { setState, useStore } from '../lib/store'
 import { PageHead, toast, Empty } from '../components/ui'
 import { Icon } from '../components/Icon'
 import { QUESTION_BANK } from '../data/academy'
 import type { OnboardingResult } from '../lib/types'
-import { date, pct } from '../lib/format'
+import { date } from '../lib/format'
 import { href, navigate } from '../lib/router'
 import { usePageContext } from '../lib/pageContext'
 
@@ -39,7 +40,7 @@ export function ProfilePage() {
             <>
               <div className="grid g2 small">
                 <div><div className="muted">Nivel estimado</div><b style={{ textTransform: 'capitalize' }}>{o.level}</b></div>
-                <div><div className="muted">Preguntas de conocimiento</div><b>{pct(o.knowledgeScore, 0)}</b></div>
+                <div><div className="muted">Preguntas de conocimiento</div><b>{fmtScore(grade10(Math.round(o.knowledgeScore * 1000), 1000).score)}/10 · {grade10(Math.round(o.knowledgeScore * 1000), 1000).label}</b></div>
                 <div><div className="muted">Experiencia declarada</div><b style={{ textTransform: 'capitalize' }}>{o.experience}</b></div>
                 <div><div className="muted">Tiempo disponible</div><b>{o.hoursPerWeek} h/semana</b></div>
               </div>

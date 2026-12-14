@@ -131,7 +131,7 @@ export function Dashboard() {
             ['/ia', 'ai', 'Aitors AI'],
             ['/examenes', 'check', 'Hacer un examen'],
             ['/diario', 'journal', 'Registrar operación'],
-            ['/market-replay', 'replay', 'Market Replay (fase 6)'],
+            ['/simulador', 'play', 'Simulador'],
             ['/quant-lab', 'flask', 'Quant Lab (fase 5)'],
           ].map(([p, i, l]) => <a key={p} className="btn" href={href(p)} style={{ justifyContent: 'flex-start' }}><Icon name={i} />{l}</a>)}
         </div>
@@ -140,7 +140,7 @@ export function Dashboard() {
     trades: () => (
       <div className="card">
         <div className="card-head"><h3>Últimas operaciones</h3></div>
-        <Empty icon="play" title="Sin operaciones">El simulador de paper trading llega en la fase 6. Mientras tanto puedes registrar tus prácticas en el <a href={href('/diario')}>diario</a>.</Empty>
+        <Empty icon="play" title="Sin operaciones">Practica con precios reales en el <a href={href('/simulador')}>simulador</a>: siempre con stop y arriesgando poco.</Empty>
       </div>
     ),
     favorites: () => {

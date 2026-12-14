@@ -1,3 +1,5 @@
+import { ScoreCard } from '../components/ScoreCard'
+import { fmtScore, grade10 } from '../lib/grade'
 import { useMemo, useRef, useState } from 'react'
 import { QUESTION_BANK, getLesson, AREA_LABEL } from '../data/academy'
 import { GLOSSARY } from '../data/glossary'
@@ -95,7 +97,7 @@ function ExamRun({ qs, mode, area, difficulty, onExit }: { qs: Question[]; mode:
     setDone(attempt)
     toast('Examen guardado en tu historial')
   }
-  if (done) return <ExamResult attempt={done} qs={qs} onExit={onExit} />
+  if (done) return <ExamResult attempt={done} qs={qs} onExit={onExit} onRetry={() => { setAnswers({}); setI(0); setDone(null); start.current = Date.now() }} />
   const answered = qs.filter(q => answers[q.id] !== undefined && answers[q.id] !== null).length
   return (
     <div style={{ maxWidth: 820 }}>
@@ -116,20 +118,18 @@ function ExamRun({ qs, mode, area, difficulty, onExit }: { qs: Question[]; mode:
   )
 }
 
-function ExamResult({ attempt, qs, onExit }: { attempt: ExamAttempt; qs: Question[]; onExit: () => void }) {
-  const wrong = qs.filter((_, k) => !attempt.answers[k].correct)
-  const lessons = [...new Set(wrong.map(q => q.lesson).filter(Boolean) as string[])].map(id => getLesson(id)!).filter(Boolean)
+function ExamResult({ attempt, qs, onExit, onRetry }: { attempt: ExamAttempt; qs: Question[]; onExit: () => void; onRetry: () => void }) {
+  const correct = attempt.answers.filter(a => a.correct).length
+  const g = grade10(correct, qs.length)
   return (
     <div style={{ maxWidth: 900 }}>
-      <PageHead eyebrow="Resultado" title={`${attempt.answers.filter(a => a.correct).length} de ${qs.length} correctas · ${pct(attempt.score, 0)}`} actions={<button className="btn primary" onClick={onExit}>Volver a exámenes</button>}>
-        Tiempo: {minutes(attempt.durationSec)}. {attempt.score >= 0.8 ? 'Muy buen dominio.' : attempt.score >= 0.6 ? 'Base sólida, con conceptos por reforzar.' : 'Conviene repasar antes de avanzar.'}
+      <PageHead eyebrow="Resultado" title={`Tu nota: ${fmtScore(g.score)} sobre 10 · ${g.label}`} actions={<button className="btn primary" onClick={onExit}>Volver a exámenes</button>}>
+        Tiempo: {minutes(attempt.durationSec)}.
       </PageHead>
-      {lessons.length > 0 && (
-        <div className="card mb">
-          <h2>Lecciones recomendadas para reforzar</h2>
-          <div className="row">{lessons.map(l => <a key={l.id} className="btn sm" href={href(`/academia/leccion/${l.id}`)}><Icon name="book" />{l.title}</a>)}</div>
-        </div>
-      )}
+      <div className="mb">
+        <ScoreCard correct={correct} total={qs.length} onRetry={onRetry}
+          mistakes={qs.map((q, k) => ({ q, a: attempt.answers[k] })).filter(x => !x.a.correct).map(x => ({ q: x.q, given: x.a.given }))} />
+      </div>
       <h2>Revisión</h2>
       <div className="stack">
         {qs.map((q, k) => {
@@ -164,10 +164,11 @@ function ExamHistory() {
       <div className="card">
         <h2>Evolución de puntuaciones</h2>
         {full.length < 2 ? <p className="small muted">Haz al menos 2 exámenes para ver la evolución.</p> :
-          <LineChart series={[{ name: 'Puntuación', values: full.map(e => e.score * 100), color: 'var(--blue)' }]} format={v => Math.round(v) + ' %'} xLabel="Examen" ariaLabel="Evolución de la puntuación" height={200} />}
+          <LineChart series={[{ name: 'Puntuación', values: full.map(e => e.score * 10), color: 'var(--blue)' }]} format={v => fmtScore(Math.round(v * 10) / 10) + '/10'} xLabel="Examen" ariaLabel="Evolución de la puntuación" height={200} />}
         <div className="table-wrap mt"><table>
-          <thead><tr><th>Fecha</th><th>Área</th><th>Modo</th><th className="r">Nota</th></tr></thead>
-          <tbody>{[...exams].reverse().slice(0, 30).map(e => <tr key={e.id}><td>{dateTime(e.date)}</td><td>{e.area.startsWith('leccion:') ? 'Lección: ' + (getLesson(e.area.slice(8))?.title ?? '') : e.area === 'todas' ? 'Todas' : AREA_LABEL[e.area]}</td><td>{e.mode}</td><td className={'r ' + (e.score >= 0.7 ? 'pos' : 'neg')}>{pct(e.score, 0)}</td></tr>)}</tbody>
+          <thead><tr><th>Fecha</th><th>Área</th><th>Modo</th><th className="r">Nota</th><th></th></tr></thead>
+          <tbody>{[...exams].reverse().slice(0, 30).map(e => <tr key={e.id}><td>{dateTime(e.date)}</td><td>{e.area.startsWith('leccion:') ? 'Lección: ' + (getLesson(e.area.slice(8))?.title ?? '') : e.area === 'todas' ? 'Todas' : AREA_LABEL[e.area]}</td><td>{e.mode}</td><td className={'r ' + (e.score >= 0.65 ? 'pos' : e.score >= 0.5 ? '' : 'neg')}><b>{fmtScore(Math.round(e.score * 100) / 10)}</b>/10 <span className="xs muted">{grade10(Math.round(e.score * 1000), 1000).label}</span></td>
+            <td><button className="btn ghost sm icon-btn" aria-label="Borrar este intento" title="Borrar este intento" onClick={async () => { if (await confirmDialog({ title: 'Borrar intento', body: 'Se borra este intento de tu historial (por ejemplo, si fue una prueba). Puedes volver a hacerlo cuando quieras.', confirm: 'Borrar', danger: true })) { setState(s => ({ ...s, exams: s.exams.filter(x => x.id !== e.id) })); toast('Intento borrado') } }}><Icon name="trash" /></button></td></tr>)}</tbody>
         </table></div>
       </div>
       <div className="card">

@@ -1,16 +1,18 @@
+import { ScoreCard } from '../components/ScoreCard'
+import { fmtScore, grade10 } from '../lib/grade'
 import { annotate } from '../data/plain'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { MODULES, lessonsOf, getLesson, ROUTE, moduleOf, UNITS, unitOf, LEVEL_TITLES } from '../data/academy'
 import { getTerm } from '../data/glossary'
 import type { Question } from '../data/types'
 import { setState, useStore } from '../lib/store'
-import { PageHead, Progress, FavButton, toast } from '../components/ui'
+import { PageHead, Progress, FavButton, toast, confirmDialog } from '../components/ui'
 import { Icon } from '../components/Icon'
 import { Exercise } from '../components/Exercises'
 import { QuestionView, isCorrect, givenLabel, type Given } from '../components/Question'
 import { href, navigate } from '../lib/router'
 import { usePageContext } from '../lib/pageContext'
-import { date, uid, pct, dayKey } from '../lib/format'
+import { date, uid, dayKey } from '../lib/format'
 import { NotFound } from './Pending'
 import { ListenButton } from '../components/Speech'
 import { ProgramCard } from './Program'
@@ -131,6 +133,7 @@ export function LessonPage({ id }: { id: string }) {
   usePageContext({ section: 'Lección', detail: l?.title })
   const completedAt = useStore(s => s.academy.completed[id])
   const quiz = useStore(s => s.academy.quiz[id])
+  const [round, setRound] = useState(0)
   const [view, setView] = useState<'pasos' | 'todo'>(() => (localStorage.getItem('aitors:lesson-view') as 'pasos' | 'todo') || 'pasos')
   useEffect(() => { localStorage.setItem('aitors:lesson-view', view) }, [view])
   useEffect(() => { if (l) setState(s => s.academy.lastLesson === id ? s : ({ ...s, academy: { ...s.academy, lastLesson: id } })) }, [id, l])
@@ -157,7 +160,7 @@ export function LessonPage({ id }: { id: string }) {
     ...l.simple.map((p, i) => ({ key: 's' + i, icon: 'book', title: `Explicación · ${i + 1} de ${l.simple.length}`, speak: p, body: <p className="lead-p">{simpleN[i]}</p> })),
     ...(quick ? [{ key: 'q', icon: 'check', title: 'Pregunta rápida', speak: quick.prompt, body: <QuickQuestion key={l.id} q={{ ...quick, area: l.module, lesson: l.id }} /> }] : []),
     { key: 'e', icon: 'info', title: `Ejemplo: ${l.example.title}`, speak: l.example.body.join(' '), body: <>{exampleN.map((p, i) => <p key={i}>{p}</p>)}</> },
-    ...(l.exercise ? [{ key: 'x', icon: 'calc', title: 'Ahora tú: ejercicio', speak: 'Ejercicio interactivo. Prueba a cambiar los valores y mira qué pasa.', body: <Exercise id={l.exercise} /> }] : []),
+    ...(l.exercise ? [{ key: 'x', icon: 'calc', title: 'Ahora tú: ejercicio', speak: 'Ejercicio interactivo. Prueba a cambiar los valores y mira qué pasa.', body: <Exercise key={round} id={l.exercise} /> }] : []),
     ...(l.caseStudy && caseN ? [{ key: 'c', icon: 'info', title: `Caso real: ${l.caseStudy.title}`, speak: l.caseStudy.body.join(' '), body: <>{caseN.map((p, i) => <p key={i}>{p}</p>)}</> }] : []),
     { key: 'm', icon: 'alert', title: 'Errores que debes evitar', speak: l.mistakes.join('. '), body: <ul>{mistakesN.map((m, i) => <li key={i}>{m}</li>)}</ul> },
     { key: 'r', icon: 'list', title: 'Lo que te tienes que llevar', speak: l.summary.join('. '), body: <ul>{summaryN.map((m, i) => <li key={i}>{m}</li>)}</ul> },
@@ -175,7 +178,7 @@ export function LessonPage({ id }: { id: string }) {
       <PageHead eyebrow={`${unitOf(l.id) ? `Tema ${unitOf(l.id)!.index + 1} · ${unitOf(l.id)!.unit.title}` : mod.title}${l.module === 'psicologia' ? ' · Psicología' : ''} · ${l.minutes} min`} title={l.title} actions={<FavButton fav={{ type: 'lesson', id: l.id }} />} />
       {!completedAt && <Motivation lessonId={l.id} />}
       <div className="callout"><p><b>Objetivo:</b> {objectiveN}</p></div>
-      {completedAt && <p className="small pos mt-s"><Icon name="check" /> Completada el {date(completedAt)}{quiz ? ` · comprobación: ${quiz.correct}/${quiz.total}` : ''}</p>}
+      {completedAt && <p className="small pos mt-s"><Icon name="check" /> Completada el {date(completedAt)}{quiz ? ` · nota de las preguntas: ${fmtScore(grade10(quiz.correct, quiz.total).score)}/10 (${grade10(quiz.correct, quiz.total).label.toLowerCase()})` : ''}</p>}
       <div className="row between mt-s">
         <div className="row" role="group" aria-label="Forma de ver la lección">
           <button className="chip" aria-pressed={view === 'pasos'} onClick={() => setView('pasos')}>Paso a paso</button>
@@ -184,10 +187,10 @@ export function LessonPage({ id }: { id: string }) {
         {view === 'todo' && <ListenButton text={wholeText} label="Escuchar la lección" />}
       </div>
 
-      {view === 'pasos' ? <LessonSteps key={l.id} cards={cards} /> : <>
+      {view === 'pasos' ? <LessonSteps key={l.id + round} cards={cards} /> : <>
         <section className="lesson-section"><h2><Icon name="book" /> Explicación</h2>{simpleN.map((p, i) => <p key={i}>{p}</p>)}</section>
         <section className="lesson-section card"><h2><Icon name="info" /> Ejemplo: {l.example.title}</h2>{exampleN.map((p, i) => <p key={i}>{p}</p>)}</section>
-        {l.exercise && <section className="lesson-section"><h2><Icon name="calc" /> Ejercicio interactivo</h2><Exercise id={l.exercise} /></section>}
+        {l.exercise && <section className="lesson-section"><h2><Icon name="calc" /> Ejercicio interactivo</h2><Exercise key={round} id={l.exercise} /></section>}
         {l.caseStudy && caseN && <section className="lesson-section card"><h2>Caso de estudio: {l.caseStudy.title}</h2>{caseN.map((p, i) => <p key={i}>{p}</p>)}</section>}
         <section className="lesson-section"><h2><Icon name="alert" /> Errores habituales</h2><ul>{mistakesN.map((m, i) => <li key={i}>{m}</li>)}</ul></section>
         <section className="lesson-section"><h2><Icon name="list" /> Resumen</h2><ul>{summaryN.map((m, i) => <li key={i}>{m}</li>)}</ul></section>
@@ -197,7 +200,7 @@ export function LessonPage({ id }: { id: string }) {
         <div className="stack" style={{ gap: 6 }}>{l.glossary.map(g => { const t = getTerm(g); return t ? <div key={g} className="small"><a href={href(`/glosario?${g}`)}><b>{t.term}</b></a>: {t.def}</div> : null })}</div>
       </section>
       <section className="lesson-section" id="preguntas"><h2><Icon name="check" /> Preguntas de comprobación</h2>
-        <LessonQuiz lessonId={l.id} questions={l.questions.map(q => ({ ...q, area: l.module, lesson: l.id }))} />
+        <LessonQuiz key={l.id + round} lessonId={l.id} questions={l.questions.map(q => ({ ...q, area: l.module, lesson: l.id }))} />
       </section>
       <section className="lesson-section"><h2><Icon name="link" /> Fuentes</h2>
         <ul className="small">{l.sources.map((s, i) => <li key={i}>{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a> : s.name}{s.note ? <span className="muted"> — {s.note}</span> : null}</li>)}</ul>
@@ -210,7 +213,11 @@ export function LessonPage({ id }: { id: string }) {
         {prev ? <a className="btn ghost" href={href(`/academia/leccion/${prev.id}`)}>← Anterior</a> : <span />}
         <div className="row">
           {!completedAt ? <button className="btn primary" onClick={complete}><Icon name="check" /> Marcar como completada</button>
-            : <button className="btn ghost sm" onClick={() => setState(s => { const c = { ...s.academy.completed }; delete c[l.id]; return { ...s, academy: { ...s.academy, completed: c } } })}>Desmarcar</button>}
+            : <button className="btn ghost sm" onClick={async () => {
+              if (!await confirmDialog({ title: 'Repetir la lección', body: 'Se borra lo que hiciste en esta lección (completada, nota de las preguntas y ejercicio) para hacerla de nuevo desde cero. Tus apuntes no se tocan.', confirm: 'Borrar y repetir' })) return
+              setState(s => { const c = { ...s.academy.completed }; delete c[l.id]; const q = { ...s.academy.quiz }; delete q[l.id]; return { ...s, academy: { ...s.academy, completed: c, quiz: q } } })
+              setRound(r => r + 1); window.scrollTo({ top: 0, behavior: 'smooth' }); toast('Lección reiniciada. ¡A por ella!')
+            }}><Icon name="replay" /> Repetir lección</button>}
           {next && <button className="btn blue" onClick={() => { if (!completedAt) complete(); navigate(`/academia/leccion/${next.id}`) }}>Continuar <Icon name="chevron" /></button>}
         </div>
       </div>
@@ -220,10 +227,10 @@ export function LessonPage({ id }: { id: string }) {
 
 function LessonQuiz({ lessonId, questions }: { lessonId: string; questions: Question[] }) {
   const [answers, setAnswers] = useState<Record<string, Given>>({})
+  const [attempt, setAttempt] = useState(0)
   const answered = questions.filter(q => answers[q.id] !== undefined && answers[q.id] !== null).length
   const correct = questions.filter(q => isCorrect(q, answers[q.id] ?? null)).length
   const [saved, setSaved] = useState(false)
-  useEffect(() => { setAnswers({}); setSaved(false) }, [lessonId])
   useEffect(() => {
     if (saved || answered < questions.length) return
     setSaved(true)
@@ -237,10 +244,13 @@ function LessonQuiz({ lessonId, questions }: { lessonId: string; questions: Ques
       }],
     }))
   }, [answered, questions, saved, correct, lessonId, answers])
+  const retry = () => { setAnswers({}); setSaved(false); setAttempt(a => a + 1); document.getElementById('preguntas')?.scrollIntoView({ behavior: 'smooth' }) }
   return (
     <div className="stack">
-      {questions.map((q, i) => <div key={q.id} className="card flat"><QuestionView q={q} index={i} given={answers[q.id] ?? null} onAnswer={g => setAnswers(a => ({ ...a, [q.id]: g }))} reveal /></div>)}
-      {answered === questions.length && <div className={'callout ' + (correct / questions.length >= 0.7 ? 'ok' : 'warn')}><p><b>{correct} de {questions.length} correctas ({pct(correct / questions.length, 0)}).</b> {correct / questions.length >= 0.7 ? 'Buen nivel de comprensión.' : 'Te recomiendo releer la explicación y repetir las preguntas más tarde.'}</p></div>}
+      {questions.map((q, i) => <div key={q.id + attempt} className="card flat"><QuestionView q={q} index={i} given={answers[q.id] ?? null} onAnswer={g => setAnswers(a => ({ ...a, [q.id]: g }))} reveal /></div>)}
+      {answered < questions.length && <p className="small muted" style={{ margin: 0 }}>Responde las {questions.length} preguntas y verás tu nota sobre 10.</p>}
+      {answered === questions.length && <ScoreCard correct={correct} total={questions.length} sameLesson={lessonId} onRetry={retry}
+        mistakes={questions.filter(q => !isCorrect(q, answers[q.id] ?? null)).map(q => ({ q, given: givenLabel(q, answers[q.id] ?? null) }))} />}
     </div>
   )
 }

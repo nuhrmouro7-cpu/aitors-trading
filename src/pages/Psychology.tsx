@@ -110,6 +110,7 @@ function CheckinTool() {
   const [emotions, setEmotions] = useState<Emotion[]>([])
   const [note, setNote] = useState('')
   const [result, setResult] = useState<ReturnType<typeof adviceFor> | null>(null)
+  const [lastId, setLastId] = useState<string | null>(null)
   const save = () => {
     const r = adviceFor({ ...v, emotions })
     setResult(r)
@@ -119,6 +120,7 @@ function CheckinTool() {
   const onTalkDone = (c: Checkin) => {
     const r = adviceFor(c)
     setResult(r)
+    setLastId(c.id)
     setState(s => ({ ...s, psychology: { ...s.psychology, checkins: [{ ...c, advice: r.level }, ...s.psychology.checkins] } }))
   }
   return (
@@ -128,6 +130,7 @@ function CheckinTool() {
           <DailyTalk key={talkKey} onDone={onTalkDone} intro={intro} />
           <div className="row small">
             {result && <button className="btn ghost sm" onClick={() => { setResult(null); setTalkKey(k => k + 1) }}>Empezar otra charla</button>}
+            {result && lastId && <button className="btn ghost sm" onClick={() => { const id = lastId; setState(s => ({ ...s, psychology: { ...s.psychology, checkins: s.psychology.checkins.filter(x => x.id !== id) } })); setLastId(null); setResult(null); setTalkKey(k => k + 1); toast('Charla borrada. Puedes repetirla.') }}><Icon name="replay" /> Borrar y repetir</button>}
             <button className="btn ghost sm" onClick={() => setMode('barras')}>Prefiero la versión rápida con barras</button>
           </div>
         </div>

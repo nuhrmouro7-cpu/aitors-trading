@@ -97,3 +97,5 @@ Generado a partir de `src/data/nav.ts` (la misma fuente que usa la página "Esta
 | Copias de seguridad | `#/datos/copias` | Implementada y probada |  |  |
 | Estado de funcionalidades | `#/estado` | Implementada y probada |  |  |
 
+
+- 0.7.0: Simulador y Market Replay (`/simulador`) → probada. Nota sobre 10 en preguntas y exámenes. Borrar y repetir lecciones, exámenes, charla y operaciones.

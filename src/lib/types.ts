@@ -69,6 +69,23 @@ export interface SimTrade {
   closedAt?: string
   fees: number
   pnl?: number
+  /** Campos del simulador (0.7.0). Opcionales para no romper copias antiguas. */
+  mode?: 'pasado' | 'hoy'
+  assetId?: string
+  stop?: number
+  target?: number
+  riskEur?: number
+  /** Euros por cada unidad de moneda del precio (1 para € ; 1/EURUSD para $). */
+  eurPerUnit?: number
+  r?: number
+  exitReason?: 'stop' | 'objetivo' | 'manual'
+  /** Fecha de la vela (YYYY-MM-DD) de entrada y de salida. */
+  entryDate?: string
+  exitDate?: string
+  journaled?: boolean
+  /** Por qué entró (lo que escribe antes de abrir). */
+  note?: string
+  kind?: string
 }
 
 export interface Account {

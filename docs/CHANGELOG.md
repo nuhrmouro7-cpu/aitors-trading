@@ -55,3 +55,4 @@
 - Portada: salida animada más lenta (el texto se desvanece, la portada sube con forma de telón curvo y la web aparece subiendo) y se puede deslizar con el dedo hacia arriba.
 - Portada en ordenador: se pasa como una diapositiva arrastrando con el ratón, con la rueda o con las flechas; efecto de telón con desenfoque y gráfico que sube.
 - Portada: fondo de velas rojas y verdes que aparecen una a una (decorativas, no son datos de mercado).
+- Portada: las velas se desplazan sin parar como un gráfico en directo (bucle sin saltos).

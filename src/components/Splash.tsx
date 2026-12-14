@@ -8,12 +8,14 @@ import { Logo } from './Icon'
  */
 const KEY = 'aitors:splash-seen'
 
-/** Velas decorativas fijas (no son datos de mercado): tendencia alcista con algún retroceso. */
+/** Velas decorativas (no son datos de mercado). Suben y vuelven al inicio para que el bucle no tenga saltos. */
 const CANDLES = (() => {
   const out: { o: number; h: number; l: number; c: number }[] = []
-  let p = 12
-  const moves = [4, -2, 5, 3, -4, 6, -1, 5, -3, 7, 2, -5, 6, 4, -2, 7, -3, 5, 6, -4, 3, 8, -2, 5, -3, 6, 4, -2, 7, 3]
-  for (const m of moves) { const o = p; const c = p + m * 2; out.push({ o, c, h: Math.max(o, c) + 5, l: Math.min(o, c) - 5 }); p = c }
+  let p = 30
+  const moves = [4, -2, 5, 3, -4, 6, -1, 5, -3, 7, 2, -5, 6, 4, -2, 7, -3, 5, -6, -4, 3, -8, -2, -5, 3, -6, -4, 2, -7, -3, -4, 3, -5, 2, -4, 5, -3, -2, 4, -2]
+  const total = moves.reduce((x, y) => x + y, 0)
+  moves[moves.length - 1] -= total // cierra donde empezó
+  for (const m of moves) { const o = p; const c = p + m * 2.2; out.push({ o, c, h: Math.max(o, c) + 5, l: Math.min(o, c) - 5 }); p = c }
   return out
 })()
 
@@ -46,19 +48,21 @@ export function Splash() {
       onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onWheel={onWheel} onKeyDown={onKey}
       style={drag ? { transform: `translateY(${drag}px)`, transition: 'none' } : undefined}>
       <div className="splash-glow" aria-hidden />
-      <svg className="splash-chart" viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden>
-        {CANDLES.map((k, i) => {
-          const up = k.c >= k.o
-          const x = 6 + i * (588 / CANDLES.length)
-          const y = (v: number) => 196 - v * 1.05
-          return (
-            <g key={i} className={up ? 'up' : 'down'} style={{ animationDelay: `${0.15 + i * 0.045}s` }}>
-              <line x1={x + 6.5} x2={x + 6.5} y1={y(k.h)} y2={y(k.l)} strokeWidth={2} />
-              <rect x={x} y={y(Math.max(k.o, k.c))} width={13} height={Math.max(3, Math.abs(k.c - k.o) * 1.05)} rx={2} />
-            </g>
-          )
-        })}
-      </svg>
+      <div className="splash-chart" aria-hidden>
+        <svg className="splash-track" viewBox="0 0 1200 200" preserveAspectRatio="none">
+          {[0, 600].map(off => CANDLES.map((k, i) => {
+            const up = k.c >= k.o
+            const x = off + 4 + i * (600 / CANDLES.length)
+            const y = (v: number) => 196 - v * 1.6
+            return (
+              <g key={off + '-' + i} className={up ? 'up' : 'down'} style={{ animationDelay: `${0.1 + (off ? 0 : i * 0.04)}s` }}>
+                <line x1={x + 4.5} x2={x + 4.5} y1={y(k.h)} y2={y(k.l)} strokeWidth={1.6} />
+                <rect x={x} y={y(Math.max(k.o, k.c))} width={9} height={Math.max(3, Math.abs(k.c - k.o) * 1.6)} rx={1.5} />
+              </g>
+            )
+          }))}
+        </svg>
+      </div>
       <div className="splash-inner">
         <Logo className="splash-logo" />
         <div className="splash-eyebrow">Learn · Analyze · Test · Evolve</div>

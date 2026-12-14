@@ -8,6 +8,15 @@ import { Logo } from './Icon'
  */
 const KEY = 'aitors:splash-seen'
 
+/** Velas decorativas fijas (no son datos de mercado): tendencia alcista con algún retroceso. */
+const CANDLES = (() => {
+  const out: { o: number; h: number; l: number; c: number }[] = []
+  let p = 12
+  const moves = [4, -2, 5, 3, -4, 6, -1, 5, -3, 7, 2, -5, 6, 4, -2, 7, -3, 5, 6, -4, 3, 8, -2, 5, -3, 6, 4, -2, 7, 3]
+  for (const m of moves) { const o = p; const c = p + m * 2; out.push({ o, c, h: Math.max(o, c) + 5, l: Math.min(o, c) - 5 }); p = c }
+  return out
+})()
+
 export function Splash() {
   const name = useStore(s => s.profile.name)
   const done = useStore(s => s.academy.completed)
@@ -37,8 +46,18 @@ export function Splash() {
       onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onWheel={onWheel} onKeyDown={onKey}
       style={drag ? { transform: `translateY(${drag}px)`, transition: 'none' } : undefined}>
       <div className="splash-glow" aria-hidden />
-      <svg className="splash-chart" viewBox="0 0 600 160" preserveAspectRatio="none" aria-hidden>
-        <polyline points="0,140 60,120 110,130 170,95 220,105 280,70 330,82 390,50 440,62 500,30 560,38 600,15" fill="none" stroke="var(--green)" strokeWidth="3" />
+      <svg className="splash-chart" viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden>
+        {CANDLES.map((k, i) => {
+          const up = k.c >= k.o
+          const x = 6 + i * (588 / CANDLES.length)
+          const y = (v: number) => 196 - v * 1.05
+          return (
+            <g key={i} className={up ? 'up' : 'down'} style={{ animationDelay: `${0.15 + i * 0.045}s` }}>
+              <line x1={x + 6.5} x2={x + 6.5} y1={y(k.h)} y2={y(k.l)} strokeWidth={2} />
+              <rect x={x} y={y(Math.max(k.o, k.c))} width={13} height={Math.max(3, Math.abs(k.c - k.o) * 1.05)} rx={2} />
+            </g>
+          )
+        })}
       </svg>
       <div className="splash-inner">
         <Logo className="splash-logo" />

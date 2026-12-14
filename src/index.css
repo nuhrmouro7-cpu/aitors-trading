@@ -380,8 +380,11 @@ details.lesson-section[open] > summary { margin-bottom: 8px; }
 @keyframes splash-out { 30% { transform: translateY(12px) scale(1.02); opacity: 1; } to { opacity: 0; transform: translateY(-160px) scale(.9); filter: blur(4px); } }
 @keyframes splash-press { 0% { transform: scale(1); } 40% { transform: scale(.92); } 100% { transform: scale(1.04); } }
 .splash-glow { position: absolute; width: 520px; height: 520px; border-radius: 50%; background: var(--green); opacity: .08; filter: blur(90px); top: -120px; left: 50%; translate: -50% 0; }
-.splash-chart { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 34vh; opacity: .18; stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: splash-draw 2.4s ease-out .2s forwards; }
-@keyframes splash-draw { to { stroke-dashoffset: 0; } }
+.splash-chart { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 46vh; opacity: .38; }
+.splash-chart .up { fill: var(--green); stroke: var(--green); }
+.splash-chart .down { fill: var(--red); stroke: var(--red); }
+.splash-chart g { opacity: 0; transform-box: fill-box; transform-origin: bottom; animation: splash-candle .45s ease-out forwards; }
+@keyframes splash-candle { from { opacity: 0; transform: scaleY(.2); } to { opacity: 1; transform: none; } }
 .splash-inner { position: relative; max-width: 620px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; animation: splash-in .9s ease-out both; }
 @keyframes splash-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 .splash-logo { width: 64px; height: 64px; color: var(--green); }
@@ -398,4 +401,4 @@ details.lesson-section[open] > summary { margin-bottom: 8px; }
 /* Lo de debajo aparece subiendo suavemente cuando se va la portada. */
 body.app-entering .content, body.app-entering .sidebar { animation: app-enter 1s ease-out .7s both; }
 @keyframes app-enter { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .splash-chart, .splash-btn, .splash-swipe span { animation: none; } .splash-chart { stroke-dashoffset: 0; } .splash { transition-duration: .7s; } }
+@media (prefers-reduced-motion: reduce) { .splash-chart, .splash-btn, .splash-swipe span { animation: none; } .splash-chart g { animation: none; opacity: 1; } .splash { transition-duration: .7s; } }

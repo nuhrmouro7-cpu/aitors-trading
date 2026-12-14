@@ -30,6 +30,7 @@ export const INTRO_LESSONS: Lesson[] = [
         'Si toca 48 €, pierde 1 R. Si toca 54 €, gana 2 R, porque gana el doble de lo que arriesgaba.',
       ],
     },
+    exercise: 'first-trade',
     mistakes: [
       'Entrar en una operación sin haber decidido antes dónde salir si sale mal.',
       'Pensar que hace falta entender todos los términos antes de empezar: se aprenden poco a poco, con la práctica.',

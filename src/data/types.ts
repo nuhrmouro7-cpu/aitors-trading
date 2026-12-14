@@ -21,6 +21,8 @@ export interface Source { name: string; url?: string; note?: string }
 export type ExerciseId =
   | 'spread' | 'leverage' | 'longshort' | 'position-size' | 'rr' | 'recovery'
   | 'streak' | 'expectancy' | 'decision-outcome' | 'pip' | 'costs'
+  | 'first-trade' | 'classify-trading' | 'classify-expectations' | 'classify-assets' | 'classify-bias'
+  | 'red-flags' | 'supply-demand' | 'orders' | 'volatility' | 'plan-builder'
 
 export interface Lesson {
   id: string

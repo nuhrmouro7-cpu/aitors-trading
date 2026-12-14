@@ -74,6 +74,7 @@ export const PSYCH_LESSONS: Lesson[] = [
         'Objetivo útil: "completar los módulos de psicología y riesgo, registrar 100 operaciones simuladas con un cumplimiento del plan superior al 90 % y no superar nunca el 1 % de riesgo por operación".',
       ],
     },
+    exercise: 'classify-expectations',
     mistakes: [
       'Fijar objetivos de dinero mensual en lugar de objetivos de proceso.',
       'Creer que un curso o un indicador garantiza resultados.',
@@ -198,6 +199,7 @@ export const PSYCH_LESSONS: Lesson[] = [
       'Contramedidas: escribir el escenario contrario antes de entrar (pre-mortem), definir la invalidación, comparar con una referencia base y usar muestras grandes en lugar de casos recientes.',
     ],
     example: { title: 'Pre-mortem en 2 minutos', body: ['Antes de comprar, Aitor escribe: "Si esta operación sale mal, lo más probable es que sea porque… el soporte ya se rompió dos veces esta semana y hay datos de inflación mañana". Si el pre-mortem es convincente, no entra.'] },
+    exercise: 'classify-bias',
     mistakes: ['Leer solo análisis que coinciden con tu idea.', 'Pensar que tras 4 pérdidas la quinta "tiene que" ganar.', 'Concluir que una estrategia funciona por las últimas 5 operaciones.'],
     summary: ['Busca activamente argumentos en contra de tu idea.', 'Las operaciones independientes no "se compensan".', 'Mide antes de confiar.'],
     glossary: ['sesgo-de-confirmacion', 'falacia-del-jugador', 'sesgo-de-recencia'],
@@ -224,6 +226,7 @@ export const PSYCH_LESSONS: Lesson[] = [
       'Revisión con datos: cuando una regla se incumple con frecuencia, se analiza la causa (cansancio, horario, emoción) y se ajusta el entorno, no solo la intención.',
     ],
     example: { title: 'Plan mínimo de Aitor (ejemplo editable)', body: ['Riesgo por operación: 1 %. Máximo 3 operaciones al día. Paro tras 2 pérdidas seguidas o −2 R en el día. Solo opero en la sesión que he elegido. No opero si el chequeo emocional recomienda pausa.'] },
+    exercise: 'plan-builder',
     mistakes: ['Reglas vagas ("operar con cuidado").', 'Cambiar el plan en mitad de una sesión.', 'No revisar nunca si se cumple.'],
     summary: ['Reglas claras, medibles y escritas.', 'Rutina antes, durante y después.', 'Auditoría semanal del cumplimiento.'],
     glossary: ['plan-de-trading', 'cortacircuitos'],

@@ -299,3 +299,18 @@ details.lesson-section[open] > summary { margin-bottom: 8px; }
 .unit-list li.done .ico { color: var(--green); }
 .unit-list li.next a { background: var(--green-soft); }
 .badge.psy { background: rgba(167, 139, 250, .14); color: #B9A4FB; border-color: transparent; }
+
+/* Ejercicios prácticos */
+.classify-item { padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); }
+.chip.ok { border-color: var(--green); color: var(--green); background: var(--green-soft); }
+.chip.bad { border-color: var(--red); color: var(--red); background: var(--red-soft); }
+.chip:disabled { cursor: default; opacity: 1; }
+.chat-fake { display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: 12px; background: var(--card); border: 1px solid var(--border); }
+.fake-msg { text-align: left; align-self: flex-start; max-width: 90%; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--card-2); color: inherit; font: inherit; cursor: pointer; }
+.fake-msg.sel { border-color: var(--amber); background: var(--amber-soft); }
+.fake-msg.flag { border-color: var(--red); background: var(--red-soft); }
+.fake-msg.nope { border-color: var(--text-3); opacity: .7; }
+.sd-bar { flex: 1; height: 10px; border-radius: 6px; background: var(--card-2); overflow: hidden; }
+.sd-bar span { display: block; height: 100%; transition: width .25s; }
+.sd-bar .up { background: var(--green); }
+.sd-bar .down { background: var(--red); }

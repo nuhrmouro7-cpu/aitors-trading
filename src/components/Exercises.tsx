@@ -5,12 +5,16 @@ import { LineChart } from './Chart'
 import { eur, eurSigned, num, pct, rMult } from '../lib/format'
 import { costImpact, expectancy, leverageMargin, lossStreakCurve, pipValue, positionSize, probLosingStreak, recoveryNeeded, riskReward, rng } from '../lib/risk'
 
+import { FirstTradeEx, ClassifyTradingEx, ClassifyExpectationsEx, ClassifyAssetsEx, ClassifyBiasEx, RedFlagsEx, SupplyDemandEx, OrdersEx, VolatilityEx, PlanBuilderEx } from './Exercises2'
+
 // Ejercicios interactivos incrustados en las lecciones. Todos usan el motor de cálculo probado.
 
 export function Exercise({ id }: { id: ExerciseId }) {
   const map: Record<ExerciseId, () => React.ReactNode> = {
     'spread': SpreadEx, 'leverage': LeverageEx, 'longshort': LongShortEx, 'position-size': PositionEx, 'rr': RREx,
     'recovery': RecoveryEx, 'streak': StreakEx, 'expectancy': ExpectancyEx, 'decision-outcome': DecisionEx, 'pip': PipEx, 'costs': CostsEx,
+    'first-trade': FirstTradeEx, 'classify-trading': ClassifyTradingEx, 'classify-expectations': ClassifyExpectationsEx, 'classify-assets': ClassifyAssetsEx,
+    'classify-bias': ClassifyBiasEx, 'red-flags': RedFlagsEx, 'supply-demand': SupplyDemandEx, 'orders': OrdersEx, 'volatility': VolatilityEx, 'plan-builder': PlanBuilderEx,
   }
   const C = map[id]
   return <div className="card flat" style={{ background: 'var(--bg-2)' }}><C /></div>

@@ -13,3 +13,4 @@
 - "Preguntar a Claude" abre Claude con la cuenta del usuario y la pregunta ya escrita (sin coste extra).
 - Chat dentro de la web preparado pero desactivado (opcional, de pago por uso; ver CHAT_SETUP).
 - Academia por temas con la psicología intercalada y charla diaria como paso fijo antes de estudiar.
+- Ejercicio práctico en todas las lecciones (10 nuevos: primera operación, mover el mercado, órdenes, detectar estafas, clasificar, plan propio…).

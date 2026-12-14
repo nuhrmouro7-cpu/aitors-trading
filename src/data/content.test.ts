@@ -20,6 +20,9 @@ describe('contenido académico', () => {
       expect(l.sources.length, l.id).toBeGreaterThan(0)
     }
   })
+  it('cada lección tiene un ejercicio práctico', () => {
+    for (const l of LESSONS) expect(l.exercise, l.id).toBeTruthy()
+  })
   it('los términos de glosario referenciados existen', () => {
     for (const l of LESSONS) for (const g of l.glossary) expect(getTerm(g), `${l.id} → ${g}`).toBeDefined()
   })

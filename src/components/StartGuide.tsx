@@ -9,15 +9,16 @@ import { Icon } from './Icon'
  * Guía "Por dónde empezar": recuadro pequeño abajo a la derecha con los primeros pasos
  * (petición del usuario, 14-dic-2026). Cada paso se marca solo al hacerlo.
  */
-const KEY = 'aitors:guide'
+// v2: siempre empieza como botón pequeño (petición usuaria: que no ocupe la pantalla).
+const KEY = 'aitors:guide2'
 
 export function StartGuide() {
   const hasProgram = useStore(s => !!s.profile.program)
   const lastCheckin = useStore(s => s.psychology.checkins[0]?.date)
   const completed = useStore(s => s.academy.completed)
   const exams = useStore(s => s.exams.length)
-  const [mode, setMode] = useState<'open' | 'min' | 'hidden'>(() => (localStorage.getItem(KEY) as 'open' | 'min' | 'hidden') || (window.innerWidth < 700 ? 'min' : 'open'))
-  const set = (m: 'open' | 'min' | 'hidden') => { setMode(m); try { localStorage.setItem(KEY, m) } catch { /* sin almacenamiento */ } }
+  const [mode, setMode] = useState<'open' | 'min' | 'hidden'>(() => localStorage.getItem(KEY) === 'hidden' ? 'hidden' : 'min')
+  const set = (m: 'open' | 'min' | 'hidden') => { setMode(m); try { if (m === 'hidden') localStorage.setItem(KEY, m) } catch { /* sin almacenamiento */ } }
 
   const t1 = UNITS[0]
   const steps = [
@@ -34,7 +35,7 @@ export function StartGuide() {
   if (mode === 'min') {
     return (
       <button className="guide-pill" onClick={() => set('open')} aria-label="Abrir la guía de primeros pasos">
-        <Icon name="compass" /> Por dónde empezar <b className="num">{done}/{steps.length}</b>
+        <Icon name="compass" /> {done === 0 ? '¿No sabes por dónde empezar? Pincha aquí' : <>Por dónde empezar <b className="num">{done}/{steps.length}</b></>}
       </button>
     )
   }
@@ -42,20 +43,20 @@ export function StartGuide() {
     <aside className="guide-card" aria-label="Guía de primeros pasos">
       <div className="row between" style={{ alignItems: 'center' }}>
         <b><Icon name="compass" /> Por dónde empezar</b>
-        <button className="btn ghost sm" onClick={() => set('min')} aria-label="Minimizar la guía">—</button>
+        <button className="btn ghost sm" onClick={() => set('min')} aria-label="Cerrar la guía">✕</button>
       </div>
       <div className="guide-bar"><div style={{ width: `${done / steps.length * 100}%` }} /></div>
       <ol className="guide-steps">
         {steps.map((s, i) => (
           <li key={i} className={s.done ? 'done' : s === next ? 'next' : ''}>
-            <a href={href(s.to)} onClick={() => { if (window.innerWidth < 700) set('min') }}>
+            <a href={href(s.to)} onClick={() => set('min')}>
               <span className="guide-num">{s.done ? '✓' : i + 1}</span>
               <span>{s.label}</span>
             </a>
           </li>
         ))}
       </ol>
-      {next ? <a className="btn primary sm" style={{ width: '100%', justifyContent: 'center' }} href={href(next.to)} onClick={() => { if (window.innerWidth < 700) set('min') }}><Icon name="play" /> Siguiente paso</a>
+      {next ? <a className="btn primary sm" style={{ width: '100%', justifyContent: 'center' }} href={href(next.to)} onClick={() => set('min')}><Icon name="play" /> Siguiente paso</a>
         : <div className="small"><p style={{ margin: '0 0 8px' }}>¡Primeros pasos completados! A partir de aquí, sigue tu programa.</p><button className="btn ghost sm" onClick={() => set('hidden')}>Ocultar la guía</button></div>}
     </aside>
   )

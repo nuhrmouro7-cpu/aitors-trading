@@ -8,6 +8,7 @@ import { costImpact, expectancy, leverageMargin, lossStreakCurve, pipValue, posi
 import { FirstTradeEx, ClassifyTradingEx, ClassifyExpectationsEx, ClassifyAssetsEx, ClassifyBiasEx, RedFlagsEx, SupplyDemandEx, OrdersEx, VolatilityEx, PlanBuilderEx } from './Exercises2'
 import { ClassifyStockNewsEx, IndexBasketEx, EtfCostsEx, ClassifyWaitEx, FxPairEx, ClassifyCommoditiesEx, ClassifyCryptoSafetyEx, ClassifyFactOpinionEx, SessionClockEx, CorrelationRiskEx, EsmaLimitsEx, OrderRoutineEx } from './Exercises3'
 import { CandleBuilderEx, TimeframesEx, TrendSpotEx, RandomOrRealEx, SrLevelsEx, ClassifyBreakoutEx, ClassifyVolumeEx, ClassifyFearEx, MovingAverageEx, RsiLabEx, AtrStopEx, ClassifyIndicatorsEx } from './Exercises4'
+import { InflationCalcEx, PerCalcEx, ClassifyRatesEx, ClassifyCycleEx, ClassifyNewsEx, ClassifyCalendarEx, ClassifySentimentEx, ScenarioBuilderEx } from './Exercises5'
 
 // Ejercicios interactivos incrustados en las lecciones. Todos usan el motor de cálculo probado.
 
@@ -21,6 +22,7 @@ export function Exercise({ id }: { id: ExerciseId }) {
     'classify-crypto-safety': ClassifyCryptoSafetyEx, 'classify-fact-opinion': ClassifyFactOpinionEx, 'session-clock': SessionClockEx, 'correlation-risk': CorrelationRiskEx, 'esma-limits': EsmaLimitsEx, 'order-routine': OrderRoutineEx,
     'candle-builder': CandleBuilderEx, 'timeframes': TimeframesEx, 'trend-spot': TrendSpotEx, 'random-or-real': RandomOrRealEx, 'sr-levels': SrLevelsEx, 'classify-breakout': ClassifyBreakoutEx,
     'classify-volume': ClassifyVolumeEx, 'classify-fear': ClassifyFearEx, 'moving-average': MovingAverageEx, 'rsi-lab': RsiLabEx, 'atr-stop': AtrStopEx, 'classify-indicators': ClassifyIndicatorsEx,
+    'inflation-calc': InflationCalcEx, 'classify-rates': ClassifyRatesEx, 'classify-cycle': ClassifyCycleEx, 'classify-news': ClassifyNewsEx, 'per-calc': PerCalcEx, 'classify-calendar': ClassifyCalendarEx, 'classify-sentiment': ClassifySentimentEx, 'scenario-builder': ScenarioBuilderEx,
   }
   const C = map[id]
   return <div className="card flat" style={{ background: 'var(--bg-2)' }}><C /></div>

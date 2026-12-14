@@ -1,6 +1,14 @@
 export interface Term { id: string; term: string; def: string; area: 'fundamentos' | 'riesgo' | 'psicologia' | 'analisis' | 'mercados' }
 
 export const GLOSSARY: Term[] = [
+  { id: 'inflacion', term: 'Inflación', area: 'mercados', def: 'Subida generalizada de los precios. En España se mide con el IPC (INE); en la zona euro, con el IPCA (Eurostat).' },
+  { id: 'banco-central', term: 'Banco central', area: 'mercados', def: 'Institución que fija la política monetaria (tipos de interés oficiales). En la zona euro, el BCE; en EE. UU., la Reserva Federal.' },
+  { id: 'tipos-de-interes', term: 'Tipos de interés', area: 'mercados', def: 'Precio del dinero: lo que cuesta pedir prestado o lo que se cobra por prestar. Los oficiales los fija el banco central.' },
+  { id: 'bono', term: 'Bono', area: 'mercados', def: 'Préstamo a un Estado o empresa que paga intereses. Si los tipos suben, el precio de los bonos ya emitidos suele bajar.' },
+  { id: 'pib', term: 'PIB', area: 'mercados', def: 'Producto interior bruto: valor de los bienes y servicios producidos por un país en un periodo.' },
+  { id: 'recesion', term: 'Recesión', area: 'mercados', def: 'Caída de la actividad económica; de forma habitual, dos trimestres seguidos de caída del PIB.' },
+  { id: 'per', term: 'PER', area: 'mercados', def: 'Precio de la acción dividido entre el beneficio por acción (BPA). Indica cuántos años de beneficios actuales se pagan.' },
+  { id: 'burbuja', term: 'Burbuja', area: 'mercados', def: 'Subida de precios muy por encima del valor razonable, alimentada por el contagio y la expectativa de vender más caro.' },
   { id: 'vela-japonesa', term: 'Vela japonesa', area: 'analisis', def: 'Representación del precio de un periodo con apertura, máximo, mínimo y cierre (OHLC). Cuerpo verde si cierra por encima de la apertura; rojo si cierra por debajo.' },
   { id: 'temporalidad', term: 'Temporalidad', area: 'analisis', def: 'Tiempo que representa cada vela del gráfico (1 minuto, 1 hora, 1 día…). Cambia por completo lo que se ve.' },
   { id: 'tendencia', term: 'Tendencia', area: 'analisis', def: 'Dirección sostenida del precio. Alcista: máximos y mínimos crecientes; bajista: decrecientes.' },

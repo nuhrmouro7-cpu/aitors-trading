@@ -37,7 +37,7 @@ export const NAV: NavGroup[] = [
     { id: 'conceptos', label: 'Conceptos fundamentales', path: '/academia/modulo/fundamentos', icon: 'book', status: 'probada' },
     { id: 'psicologia', label: 'Psicología y disciplina', path: '/psicologia', icon: 'brain', status: 'probada', keywords: 'emociones chequeo checklist impulsos plan' },
     { id: 'tecnico', label: 'Leer gráficos (análisis técnico)', path: '/academia/modulo/tecnico', icon: 'candles', status: 'probada', keywords: 'velas soportes resistencias medias rsi macd atr' },
-    { id: 'fundamental', label: 'Análisis fundamental', path: '/academia/modulo/fundamental', icon: 'globe', status: 'pendiente', phase: 3, plan: 'Nivel 4: macroeconomía, bancos centrales y valoración de empresas con fuentes oficiales.', needs: 'Redacción de contenido.' },
+    { id: 'fundamental', label: 'Economía y noticias (análisis fundamental)', path: '/academia/modulo/fundamental', icon: 'globe', status: 'probada', keywords: 'inflación tipos bancos centrales PIB empleo resultados PER calendario' },
     { id: 'operativa', label: 'Operativa de mercados', path: '/operativa', icon: 'order', status: 'pendiente', phase: 3, plan: 'Entorno práctico de órdenes (mercado, limitada, stop, trailing), sesiones de Londres, Nueva York y Asia, gaps y noticias, con capital ficticio.', needs: 'Motor de órdenes del simulador (fase 6). Las lecciones básicas de órdenes ya están en Fundamentos.' },
     { id: 'temporalidades', label: 'Temporalidades', path: '/temporalidades', icon: 'clock', status: 'implementada', keywords: 'timeframe minuto hora diario' },
     { id: 'estilos', label: 'Estilos de trading', path: '/estilos', icon: 'layers', status: 'implementada', keywords: 'scalping day swing position comparador' },

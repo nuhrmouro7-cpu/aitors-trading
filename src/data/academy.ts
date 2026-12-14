@@ -5,6 +5,7 @@ import { FUND_LESSONS } from './lessons-fund'
 import { INTRO_LESSONS } from './lessons-intro'
 import { MARKET_LESSONS } from './lessons-markets'
 import { TECH_LESSONS } from './lessons-tecnico'
+import { FUNDAMENTAL_LESSONS } from './lessons-fundamental'
 
 // Bloques por materia. El orden de estudio lo marca UNITS (más abajo).
 export const MODULES: Module[] = [
@@ -14,12 +15,12 @@ export const MODULES: Module[] = [
   { id: 'fundamentos', title: 'Nivel 1 · Fundamentos del trading', level: 'Nivel 1', priority: 3, status: 'disponible', description: 'Qué es el trading, cómo funcionan los mercados, órdenes, costes, apalancamiento y unidades.' },
   { id: 'mercados', title: 'Nivel 2 · Los mercados por dentro', level: 'Nivel 2', priority: 4, status: 'disponible', description: 'Acciones, índices, ETF, divisas, materias primas y cripto: qué son, cuándo abren, cómo se relacionan y qué reglas protegen al pequeño inversor.' },
   { id: 'tecnico', title: 'Nivel 3 · Leer gráficos', level: 'Nivel 3', priority: 5, status: 'disponible', description: 'Velas, temporalidades, tendencias, soportes y resistencias, rupturas, volumen e indicadores (medias, RSI, MACD, ATR, Bollinger), siempre con lo que dice la evidencia.' },
-  { id: 'fundamental', title: 'Nivel 4 · Análisis fundamental y macro', level: 'Nivel 4', priority: 6, status: 'pendiente', description: 'Inflación, tipos de interés, bancos centrales, ciclo económico y valoración de empresas.', pendingTopics: ['Inflación', 'Tipos de interés', 'Bancos centrales', 'Política monetaria y fiscal', 'PIB y desempleo', 'Resultados empresariales', 'Valoración y ratios', 'Noticias y eventos geopolíticos', 'Ciclos económicos', 'Sentimiento del mercado'] },
+  { id: 'fundamental', title: 'Nivel 4 · Economía y noticias', level: 'Nivel 4', priority: 6, status: 'disponible', description: 'Inflación, tipos de interés y bancos centrales, ciclo económico, resultados de empresas, calendario económico y sentimiento del mercado.' },
   { id: 'cuantitativo', title: 'Nivel 5 · Estadística y trading cuantitativo', level: 'Nivel 5', priority: 7, status: 'pendiente', description: 'Probabilidad, distribuciones, muestras, intervalos de confianza, sobreajuste y validación.', pendingTopics: ['Probabilidad y frecuencia histórica', 'Probabilidad condicional', 'Distribuciones', 'Varianza y desviación', 'Correlación y regresión', 'Tamaño de muestra e intervalos de confianza', 'Reversión a la media y momentum', 'Regímenes de mercado', 'Monte Carlo', 'Sobreajuste y sesgos', 'Validación fuera de muestra y walk-forward', 'Robustez y sensibilidad'] },
   { id: 'avanzado', title: 'Nivel 6 · Desarrollo avanzado', level: 'Nivel 6', priority: 8, status: 'pendiente', description: 'Planes de trading, sistemas cuantitativos, programación financiera y auditoría del rendimiento.', pendingTopics: ['Creación de estrategias propias', 'Planes de trading', 'Especialización', 'Gestión avanzada del riesgo', 'Sistemas cuantitativos', 'Programación financiera', 'Optimización responsable', 'Documentación y auditoría'] },
 ]
 
-export const LESSONS: Lesson[] = [...INTRO_LESSONS, ...PSYCH_LESSONS, ...RISK_LESSONS, ...FUND_LESSONS, ...MARKET_LESSONS, ...TECH_LESSONS]
+export const LESSONS: Lesson[] = [...INTRO_LESSONS, ...PSYCH_LESSONS, ...RISK_LESSONS, ...FUND_LESSONS, ...MARKET_LESSONS, ...TECH_LESSONS, ...FUNDAMENTAL_LESSONS]
 
 const byId = new Map(LESSONS.map(l => [l.id, l]))
 export function getLesson(id: string): Lesson | undefined { return byId.get(id) }
@@ -46,9 +47,11 @@ export const UNITS: Unit[] = [
   { id: 't10', level: 3, title: 'Leer un gráfico', goal: 'Velas, temporalidades y hacia dónde va el precio.', lessons: ['tec-velas', 'tec-temporalidades', 'tec-tendencias', 'psi-ver-patrones'] },
   { id: 't11', level: 3, title: 'Zonas y movimientos', goal: 'Suelos, techos, rupturas y cuánta gente hay detrás.', lessons: ['tec-soportes', 'tec-rupturas', 'tec-volumen', 'psi-miedo-entrar'] },
   { id: 't12', level: 3, title: 'Indicadores sin magia', goal: 'Medias, RSI, MACD y ATR: para qué sirven y para qué no.', lessons: ['tec-medias', 'tec-rsi-macd', 'tec-atr-bollinger', 'psi-menos-es-mas'] },
+  { id: 't13', level: 4, title: 'La economía mueve los mercados', goal: 'Inflación, tipos de interés y en qué fase está la economía.', lessons: ['fun-inflacion', 'fun-tipos', 'fun-ciclo', 'psi-noticias'] },
+  { id: 't14', level: 4, title: 'Empresas y noticias', goal: 'Resultados, días de datos importantes y el humor del mercado.', lessons: ['fun-resultados', 'fun-calendario', 'fun-sentimiento', 'psi-escenarios'] },
 ]
 
-export const LEVEL_TITLES: Record<number, string> = { 1: 'Nivel 1 · Los fundamentos', 2: 'Nivel 2 · Los mercados por dentro', 3: 'Nivel 3 · Leer gráficos' }
+export const LEVEL_TITLES: Record<number, string> = { 1: 'Nivel 1 · Los fundamentos', 2: 'Nivel 2 · Los mercados por dentro', 3: 'Nivel 3 · Leer gráficos', 4: 'Nivel 4 · Economía y noticias' }
 
 export const ROUTE: string[] = UNITS.flatMap(u => u.lessons)
 
@@ -63,7 +66,7 @@ export function nextLesson(completed: Record<string, string>): Lesson | undefine
 }
 
 export const AREA_LABEL: Record<string, string> = {
-  inicio: 'Primeros pasos', psicologia: 'Psicología', riesgo: 'Gestión de riesgos', fundamentos: 'Fundamentos', mercados: 'Mercados', tecnico: 'Gráficos',
+  inicio: 'Primeros pasos', psicologia: 'Psicología', riesgo: 'Gestión de riesgos', fundamentos: 'Fundamentos', mercados: 'Mercados', tecnico: 'Gráficos', fundamental: 'Economía',
 }
 
 /** Banco completo de preguntas con área y lección de origen. */

@@ -27,6 +27,7 @@ export type ExerciseId =
   | 'classify-crypto-safety' | 'classify-fact-opinion' | 'session-clock' | 'correlation-risk' | 'esma-limits' | 'order-routine'
   | 'candle-builder' | 'timeframes' | 'trend-spot' | 'random-or-real' | 'sr-levels' | 'classify-breakout'
   | 'classify-volume' | 'classify-fear' | 'moving-average' | 'rsi-lab' | 'atr-stop' | 'classify-indicators'
+  | 'inflation-calc' | 'classify-rates' | 'classify-cycle' | 'classify-news' | 'per-calc' | 'classify-calendar' | 'classify-sentiment' | 'scenario-builder'
 
 export interface Lesson {
   id: string

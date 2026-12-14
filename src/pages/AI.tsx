@@ -6,6 +6,8 @@ import { Icon } from '../components/Icon'
 import { navigate } from '../lib/router'
 import { usePageContext } from '../lib/pageContext'
 import { uid } from '../lib/format'
+import { ChatBox } from '../components/ChatBox'
+import { useChatReady } from '../lib/chat'
 
 const ROUTE_MODE: Record<string, string> = { tutor: 'tutor', investigador: 'investigador', programador: 'programador', evaluador: 'evaluador', analista: 'diario' }
 
@@ -34,11 +36,16 @@ export function AIPage({ mode }: { mode?: string }) {
     toast('Respuesta guardada en tu cuaderno')
     navigate(`/cuaderno?${id}`)
   }
+  const ready = useChatReady()
   return (
     <div>
-      <PageHead eyebrow="Inteligencia artificial" title="Aitors AI" actions={<StatusBadge status="prototipo" />}>
-        Claude es el cerebro de la plataforma. Para que cueste 0 €, Aitors AI prepara tu petición con el contexto que autorices y la abres en Claude. No hay ninguna conexión simulada.
+      <PageHead eyebrow="Inteligencia artificial" title="Pregúntale al profesor" actions={<StatusBadge status={ready ? 'implementada' : 'prototipo'} />}>
+        Claude contesta tus dudas aquí mismo. Conoce tu nivel y tu progreso en la academia (puedes cambiar qué ve más abajo).
       </PageHead>
+      <div className="card mb" style={{ maxWidth: 860 }}>
+        <ChatBox getContext={() => ctx} suggestions={['No entiendo qué es el stop', '¿Qué debería estudiar esta semana?', 'Hazme 3 preguntas de repaso', 'Hoy estoy nervioso, ¿opero?']} />
+      </div>
+      <h2 className="mt">{ready ? 'Otras formas de preguntar' : 'Mientras tanto: preguntar en Claude (gratis)'}</h2>
       <div className="callout mb small"><p><b>Cómo funciona:</b> 1) elige un modo, 2) escribe tu petición, 3) marca qué contexto compartir, 4) pulsa «Copiar y abrir Claude» y pega con Ctrl+V. Si quieres conservar la respuesta, pégala abajo y se guardará en tu cuaderno.</p></div>
       <div className="grid g2">
         <div className="card stack">

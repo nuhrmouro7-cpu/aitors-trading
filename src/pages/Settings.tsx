@@ -1,3 +1,4 @@
+import { chatConfig, setChatConfig, streamChat } from '../lib/chat'
 import { useState } from 'react'
 import { setState, useStore, replaceState } from '../lib/store'
 import { createDefaultState } from '../lib/defaults'
@@ -6,6 +7,32 @@ import { Icon } from '../components/Icon'
 import { eur } from '../lib/format'
 import { href } from '../lib/router'
 import { usePageContext } from '../lib/pageContext'
+
+function ChatSettings() {
+  const cfg = chatConfig()
+  const [url, setUrl] = useState(cfg.endpoint)
+  const [code, setCode] = useState(cfg.code)
+  const [status, setStatus] = useState('')
+  const test = async () => {
+    setChatConfig(url, code); setStatus('Probando…')
+    let got = ''
+    try { await streamChat({ messages: [{ role: 'user', content: 'Responde solo con: Conexión correcta.' }], context: '', onText: t => { got += t } }); setStatus(got ? '✓ ' + got.trim() : 'Sin respuesta.') }
+    catch (e) { setStatus('✗ ' + (e as Error).message) }
+  }
+  return (
+    <div className="card stack">
+      <h2>Chat con IA</h2>
+      <p className="small muted" style={{ margin: 0 }}>Dirección del servidor del chat y código de acceso. Se guardan solo en este navegador. La guía de activación está en <code>docs/CHAT_SETUP.md</code>.</p>
+      <label className="field">Dirección del servidor<input className="input" value={url} onChange={e => setUrl(e.target.value)} placeholder="https://aitors-chat.tu-cuenta.workers.dev" /></label>
+      <label className="field">Código de acceso<input className="input" type="password" value={code} onChange={e => setCode(e.target.value)} autoComplete="off" /></label>
+      <div className="row">
+        <button className="btn primary" onClick={() => { setChatConfig(url, code); toast('Guardado') }}>Guardar</button>
+        <button className="btn" disabled={!url || !code} onClick={test}>Probar conexión</button>
+        {status && <span className="small">{status}</span>}
+      </div>
+    </div>
+  )
+}
 
 export function SettingsPage() {
   usePageContext({ section: 'Configuración' })
@@ -25,6 +52,7 @@ export function SettingsPage() {
           </div>
           <p className="small muted" style={{ margin: 0 }}>Para mostrar u ocultar bloques del dashboard usa el botón «Personalizar» del <a href={href('/')}>dashboard</a>.</p>
         </div>
+        <ChatSettings />
         <div className="card stack">
           <h2>Cuenta de práctica</h2>
           <p className="small muted" style={{ margin: 0 }}>Capital inicial actual: <b>{eur(capital, 0)}</b> · operaciones registradas: {trades}. Es dinero de práctica, no real.</p>

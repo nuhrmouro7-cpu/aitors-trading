@@ -16,6 +16,7 @@ Plataforma educativa privada de trading para Aitor. **Learn. Analyze. Test. Evol
 | [ROADMAP](docs/ROADMAP.md) | Fases siguientes |
 | [ARCHITECTURE](docs/ARCHITECTURE.md) | Cómo está construida |
 | [SETUP_GUIDE](docs/SETUP_GUIDE.md) | Cómo arrancarla y publicarla |
+| [CHAT_SETUP](docs/CHAT_SETUP.md) | Cómo activar el chat con IA |
 | [CONTENT_PROGRESS](docs/CONTENT_PROGRESS.md) | Avance del curso |
 | [DATA_SOURCES](docs/DATA_SOURCES.md) | De dónde salen los datos |
 | [SECURITY](docs/SECURITY.md) | Seguridad y privacidad |

@@ -4,6 +4,8 @@ import { copyText, toast } from './ui'
 import { useCurrentPageContext } from '../lib/pageContext'
 import { AI_MODES, buildPrompt, CLAUDE_URL } from '../lib/claude'
 import { href } from '../lib/router'
+import { ChatBox } from './ChatBox'
+import { useChatReady } from '../lib/chat'
 
 const QUICK = [
   { id: 'simple', label: 'Explícamelo más sencillo', text: 'Explícame esto de forma más sencilla, con una analogía de la vida diaria.' },
@@ -19,6 +21,7 @@ export function TutorDrawer({ onClose }: { onClose: () => void }) {
   const mode = AI_MODES.find(m => m.id === 'tutor')!
   const section = ctx.section + (ctx.detail ? ` — ${ctx.detail}` : '')
   const prompt = buildPrompt({ mode, request: q, section, examLock: ctx.examLock })
+  const ready = useChatReady()
 
   async function send(text: string) {
     const p = buildPrompt({ mode, request: text, section, examLock: ctx.examLock })
@@ -34,6 +37,14 @@ export function TutorDrawer({ onClose }: { onClose: () => void }) {
         <button className="btn ghost icon-btn" onClick={onClose} aria-label="Cerrar tutor"><Icon name="x" /></button>
       </div>
       <div className="drawer-body stack">
+        {ready && <>
+          <div className="callout small"><p>Estás en <b>{section}</b>. Pregunta lo que quieras; el profesor sabe en qué sección estás.</p></div>
+          {ctx.examLock && <div className="callout warn small"><p><b>Examen en curso:</b> el profesor no te dará las respuestas.</p></div>}
+          <ChatBox compact getContext={() => [`Sección en la que está: ${section}.`, ctx.examLock ? 'Está haciendo un examen: NO des respuestas de preguntas, solo conceptos generales.' : ''].filter(Boolean).join('\n')}
+            suggestions={QUICK.slice(0, 3).map(x => x.text)} placeholder="Ej.: no entiendo por qué el tamaño cambia si muevo el stop" />
+          <a className="small" href={href('/ia')} onClick={onClose}>Abrir el chat a pantalla completa →</a>
+        </>}
+        {!ready && <>
         <div className="callout small">
           <p>Estás en <b>{section}</b>. El tutor prepara tu pregunta con este contexto para que la pegues en Claude. Es gratis y no envía nada por su cuenta.</p>
         </div>
@@ -54,6 +65,7 @@ export function TutorDrawer({ onClose }: { onClose: () => void }) {
           <pre style={{ whiteSpace: 'pre-wrap', background: 'var(--bg-2)', padding: 10, borderRadius: 8, border: '1px solid var(--border)' }}>{prompt}</pre>
         </details>
         <a className="small" href={href('/ia')} onClick={onClose}>Abrir Aitors AI con más modos y contexto →</a>
+        </>}
       </div>
     </aside>
   )

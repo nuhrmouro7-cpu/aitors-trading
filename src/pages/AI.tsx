@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { AI_MODES, buildPrompt, contextBlock, CLAUDE_URL, type ContextFlags } from '../lib/claude'
+import { AI_MODES, buildPrompt, contextBlock, claudeLink, type ContextFlags } from '../lib/claude'
 import { useStore, setState } from '../lib/store'
 import { PageHead, copyText, toast, StatusBadge } from '../components/ui'
 import { Icon } from '../components/Icon'
@@ -25,8 +25,8 @@ export function AIPage({ mode }: { mode?: string }) {
 
   const send = async () => {
     const ok = await copyText(prompt)
-    toast(ok ? 'Petición copiada. Pégala en Claude con Ctrl+V.' : 'No se pudo copiar: selecciona el texto manualmente.', ok ? 'ok' : 'error')
-    if (ok) window.open(CLAUDE_URL, '_blank', 'noopener')
+    toast(ok ? 'Abriendo Claude con tu pregunta. Si no aparece escrita, pégala con Ctrl+V.' : 'No se pudo copiar: selecciona el texto manualmente.', ok ? 'ok' : 'error')
+    window.open(claudeLink(prompt), '_blank', 'noopener')
   }
   const saveAnswer = () => {
     const now = new Date().toISOString()
@@ -39,14 +39,17 @@ export function AIPage({ mode }: { mode?: string }) {
   const ready = useChatReady()
   return (
     <div>
-      <PageHead eyebrow="Inteligencia artificial" title="Pregúntale al profesor" actions={<StatusBadge status={ready ? 'implementada' : 'prototipo'} />}>
-        Claude contesta tus dudas aquí mismo. Conoce tu nivel y tu progreso en la academia (puedes cambiar qué ve más abajo).
+      <PageHead eyebrow="Inteligencia artificial" title="Pregúntale al profesor" actions={<StatusBadge status={ready ? 'implementada' : 'probada'} />}>
+        {ready ? 'Claude contesta tus dudas aquí mismo. Conoce tu nivel y tu progreso en la academia (puedes cambiar qué ve más abajo).'
+          : 'Escribe tu duda y se abrirá Claude, con tu cuenta, con la pregunta ya preparada y el contexto que elijas. Sin costes extra.'}
       </PageHead>
-      <div className="card mb" style={{ maxWidth: 860 }}>
-        <ChatBox getContext={() => ctx} suggestions={['No entiendo qué es el stop', '¿Qué debería estudiar esta semana?', 'Hazme 3 preguntas de repaso', 'Hoy estoy nervioso, ¿opero?']} />
-      </div>
-      <h2 className="mt">{ready ? 'Otras formas de preguntar' : 'Mientras tanto: preguntar en Claude (gratis)'}</h2>
-      <div className="callout mb small"><p><b>Cómo funciona:</b> 1) elige un modo, 2) escribe tu petición, 3) marca qué contexto compartir, 4) pulsa «Copiar y abrir Claude» y pega con Ctrl+V. Si quieres conservar la respuesta, pégala abajo y se guardará en tu cuaderno.</p></div>
+      {ready && <>
+        <div className="card mb" style={{ maxWidth: 860 }}>
+          <ChatBox getContext={() => ctx} suggestions={['No entiendo qué es el stop', '¿Qué debería estudiar esta semana?', 'Hazme 3 preguntas de repaso', 'Hoy estoy nervioso, ¿opero?']} />
+        </div>
+        <h2 className="mt">Otras formas de preguntar</h2>
+      </>}
+      <div className="callout mb small"><p><b>Cómo funciona:</b> 1) elige un modo, 2) escribe tu petición, 3) marca qué contexto compartir, 4) pulsa «Preguntar a Claude»: se abre con la pregunta ya escrita (si no aparece, pégala con Ctrl+V). Si quieres conservar la respuesta, pégala abajo y se guardará en tu cuaderno.</p></div>
       <div className="grid g2">
         <div className="card stack">
           <h2>1. Modo</h2>
@@ -66,7 +69,7 @@ export function AIPage({ mode }: { mode?: string }) {
             ))}
           </div>
           <p className="xs muted" style={{ margin: 0 }}>Solo se incluyen resúmenes, nunca tus apuntes completos ni imágenes.</p>
-          <button className="btn primary" disabled={!req.trim()} onClick={send}><Icon name="copy" /> 4. Copiar y abrir Claude</button>
+          <button className="btn primary" disabled={!req.trim()} onClick={send}><Icon name="copy" /> 4. Preguntar a Claude</button>
         </div>
         <div className="card">
           <h3>Texto que se copiará</h3>

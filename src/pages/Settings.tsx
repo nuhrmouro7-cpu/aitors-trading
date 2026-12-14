@@ -21,7 +21,7 @@ function ChatSettings() {
   }
   return (
     <div className="card stack">
-      <h2>Chat con IA</h2>
+      <h2>Chat con IA dentro de la web (opcional, de pago por uso)</h2>
       <p className="small muted" style={{ margin: 0 }}>Dirección del servidor del chat y código de acceso. Se guardan solo en este navegador. La guía de activación está en <code>docs/CHAT_SETUP.md</code>.</p>
       <label className="field">Dirección del servidor<input className="input" value={url} onChange={e => setUrl(e.target.value)} placeholder="https://aitors-chat.tu-cuenta.workers.dev" /></label>
       <label className="field">Código de acceso<input className="input" type="password" value={code} onChange={e => setCode(e.target.value)} autoComplete="off" /></label>

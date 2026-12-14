@@ -48,3 +48,7 @@
   - Resultado en € y en R explicado, "¿cómo te has sentido?" y guardado en el diario. "Mis resultados" con estadísticas.
 - **Nota sobre 10** en las preguntas de cada lección, en los exámenes y en la evaluación inicial: etiqueta (Fatal, Mal, Regular, Bien, Muy bien, Perfecto), qué ha fallado, la respuesta correcta con su explicación y lecciones para repasar.
 - **Borrar y repetir**: repetir una lección desde cero, repetir las preguntas o un examen, borrar intentos del historial, borrar y repetir la charla diaria, borrar operaciones del simulador o empezar la cuenta de práctica de cero.
+
+## 0.7.1 · 14-dic-2026
+- Portada de bienvenida al entrar ("Bienvenido a Aitors Trading… ¿Estás listo?") que se desliza hacia arriba al pulsar el botón. Una vez por visita; si ya ha empezado el curso, dice "Bienvenido de nuevo".
+- La guía "Por dónde empezar" pasa a ser un botón pequeño: "¿No sabes por dónde empezar? Pincha aquí".

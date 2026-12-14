@@ -366,3 +366,23 @@ details.lesson-section[open] > summary { margin-bottom: 8px; }
 .score-miss { border-left: 3px solid var(--red); padding: 6px 10px; background: var(--bg-2); border-radius: 0 8px 8px 0; display: grid; gap: 3px; }
 
 @media (max-width: 700px) { .guide-pill { right: 10px; bottom: 10px; padding: 6px 10px; font-size: .76rem; } }
+
+/* Portada de bienvenida */
+.splash { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 24px; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--green) 14%, var(--bg)) 0%, var(--bg) 65%);
+  transition: transform .8s cubic-bezier(.7, 0, .25, 1), opacity .8s; }
+.splash.leaving { transform: translateY(-100%); }
+.splash-glow { position: absolute; width: 520px; height: 520px; border-radius: 50%; background: var(--green); opacity: .08; filter: blur(90px); top: -120px; left: 50%; translate: -50% 0; }
+.splash-chart { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 34vh; opacity: .18; stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: splash-draw 2.4s ease-out .2s forwards; }
+@keyframes splash-draw { to { stroke-dashoffset: 0; } }
+.splash-inner { position: relative; max-width: 620px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; animation: splash-in .9s ease-out both; }
+@keyframes splash-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.splash-logo { width: 64px; height: 64px; color: var(--green); }
+.splash-eyebrow { font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; color: var(--green); font-weight: 700; }
+.splash-title { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.08; margin: 0; letter-spacing: -.02em; }
+.splash-title span { color: var(--green); }
+.splash-sub { font-size: clamp(1rem, 2.4vw, 1.18rem); color: var(--text-2); margin: 0; line-height: 1.55; }
+.splash-btn { font-size: 1.1rem; padding: 14px 30px; border-radius: 999px; margin-top: 8px; animation: splash-pulse 2.2s ease-in-out 1.2s infinite; }
+@keyframes splash-pulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--green) 45%, transparent); } 50% { box-shadow: 0 0 0 12px transparent; } }
+.splash-note { font-size: .78rem; color: var(--text-3); }
+@media (prefers-reduced-motion: reduce) { .splash, .splash-inner, .splash-chart, .splash-btn { animation: none; transition: opacity .3s; } .splash-chart { stroke-dashoffset: 0; } .splash.leaving { transform: none; opacity: 0; } }

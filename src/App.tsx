@@ -1,4 +1,5 @@
 import { StartGuide } from './components/StartGuide'
+import { Splash } from './components/Splash'
 import { useEffect, useState, type ReactNode } from 'react'
 import { NAV, ALL_ITEMS, SIMPLE_NAV } from './data/nav'
 import { Icon, Logo } from './components/Icon'
@@ -223,6 +224,7 @@ export default function App() {
       <UiHost />
       <AskClaudeHost />
       <StartGuide />
+      <Splash />
     </div>
   )
 }

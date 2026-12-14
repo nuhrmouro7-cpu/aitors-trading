@@ -14,6 +14,8 @@ import { date, uid, pct, dayKey } from '../lib/format'
 import { NotFound } from './Pending'
 import { ListenButton } from '../components/Speech'
 import { ProgramCard } from './Program'
+import { motivationFor, pick, DONE } from '../data/motivation'
+import { programStatus } from '../lib/program'
 
 export function AcademyPage() {
   usePageContext({ section: 'Aitors Academy' })
@@ -162,13 +164,14 @@ export function LessonPage({ id }: { id: string }) {
 
   const complete = () => {
     setState(s => ({ ...s, academy: { ...s.academy, completed: { ...s.academy.completed, [l.id]: new Date().toISOString() } } }))
-    toast('Lección completada')
+    toast(pick(DONE, l.id + dayKey()))
   }
 
   return (
     <article className="prose" style={{ maxWidth: 900 }}>
       <div className="row small"><a href={href('/academia')}>Academia</a><span className="muted">/</span><a href={href(`/academia/modulo/${mod.id}`)}>{mod.title}</a></div>
       <PageHead eyebrow={`${unitOf(l.id) ? `Tema ${unitOf(l.id)!.index + 1} · ${unitOf(l.id)!.unit.title}` : mod.title}${l.module === 'psicologia' ? ' · Psicología' : ''} · ${l.minutes} min`} title={l.title} actions={<FavButton fav={{ type: 'lesson', id: l.id }} />} />
+      {!completedAt && <Motivation lessonId={l.id} />}
       <div className="callout"><p><b>Objetivo:</b> {objectiveN}</p></div>
       {completedAt && <p className="small pos mt-s"><Icon name="check" /> Completada el {date(completedAt)}{quiz ? ` · comprobación: ${quiz.correct}/${quiz.total}` : ''}</p>}
       <div className="row between mt-s">
@@ -286,4 +289,26 @@ function LessonSteps({ cards }: { cards: { key: string; icon: string; title: str
 function QuickQuestion({ q }: { q: Question }) {
   const [given, setGiven] = useState<Given>(null)
   return <QuestionView q={q} given={given} onAnswer={setGiven} reveal />
+}
+
+/** Frase de ánimo antes de empezar la lección (cambia según cómo va y cada día). */
+function Motivation({ lessonId }: { lessonId: string }) {
+  const completed = useStore(s => s.academy.completed)
+  const program = useStore(s => s.profile.program)
+  const name = useStore(s => s.profile.name)
+  const [text] = useState(() => {
+    const dates = Object.values(completed).map(d => new Date(d).getTime())
+    const last = dates.length ? Math.max(...dates) : undefined
+    const st = program ? programStatus(program, completed) : undefined
+    const u = unitOf(lessonId)
+    return motivationFor({
+      lessonId, day: dayKey(), doneCount: dates.length,
+      isFirstOfUnit: !!u && u.unit.lessons[0] === lessonId, unitNumber: u ? u.index + 1 : undefined,
+      isPsychology: getLesson(lessonId)?.module === 'psicologia',
+      daysSinceLast: last ? Math.floor((Date.now() - last) / 86400000) : undefined,
+      behind: st ? st.diff < 0 && st.weeksElapsed > 0 : undefined, onTrack: st ? st.diff >= 0 && st.weeksElapsed > 0 : undefined,
+      name: name || undefined,
+    })
+  })
+  return <div className="motivation mb-s" role="note"><Icon name="spark" /> <span>{text}</span></div>
 }

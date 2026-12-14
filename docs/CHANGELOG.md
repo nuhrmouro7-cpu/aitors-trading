@@ -20,3 +20,4 @@
 - 12 ejercicios nuevos: índice de juguete, coste de comisiones de un fondo, operar EUR/USD, reloj de mercados, riesgo correlacionado, límites de apalancamiento, ordenar la rutina y 5 de clasificar.
 - La academia agrupa los temas por nivel.
 - Charla de bienvenida y página «Mi programa»: la web guarda la meta, el motivo, los días y minutos de estudio, los mercados que interesan y lo que preocupa, y con eso calcula el ritmo semanal, las lecciones de cada semana, si va al día y una fecha estimada de fin. La meta se recuerda en el inicio y en la charla diaria.
+- Frases de ánimo al empezar cada lección (cambian según si empieza tema, vuelve tras días sin estudiar, va al día o por detrás) y al completarla.

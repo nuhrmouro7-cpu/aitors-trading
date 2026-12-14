@@ -10,6 +10,7 @@ import { setState, useStore } from './lib/store'
 import { dayKey } from './lib/format'
 import { Dashboard } from './pages/Dashboard'
 import { ProfilePage, OnboardingPage } from './pages/Profile'
+import { ProgramPage } from './pages/Program'
 import { GoalsPage } from './pages/Goals'
 import { SearchPage } from './pages/SearchPage'
 import { AcademyPage, ModulePage, LessonPage } from './pages/Academy'
@@ -34,6 +35,7 @@ type Route = [string, (p: Record<string, string>) => ReactNode]
 const ROUTES: Route[] = [
   ['/', () => <Dashboard />],
   ['/perfil', () => <ProfilePage />],
+  ['/mi-programa', () => <ProgramPage />],
   ['/evaluacion-inicial', () => <OnboardingPage />],
   ['/objetivos', () => <GoalsPage />],
   ['/buscar', () => <SearchPage />],

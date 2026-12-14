@@ -47,9 +47,9 @@ export const TALK: Step[] = [
 
 interface Msg { from: 'bot' | 'me'; text: string }
 
-export function DailyTalk({ onDone }: { onDone: (c: Checkin) => void }) {
+export function DailyTalk({ onDone, intro }: { onDone: (c: Checkin) => void; intro?: string }) {
   const [i, setI] = useState(0)
-  const [log, setLog] = useState<Msg[]>([{ from: 'bot', text: TALK[0].ask }])
+  const [log, setLog] = useState<Msg[]>(() => [...(intro ? [{ from: 'bot' as const, text: intro }] : []), { from: 'bot', text: TALK[0].ask }])
   const [answers, setAnswers] = useState<Partial<Record<Field, Answer>>>({})
   const [draft, setDraft] = useState('')
   const [picked, setPicked] = useState<Emotion[]>([])

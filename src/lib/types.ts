@@ -24,11 +24,29 @@ export interface OnboardingResult {
   level: 'inicial' | 'basico' | 'intermedio'
 }
 
+/** Programa de estudio personal, creado en la charla de bienvenida (petición del usuario, 14-dic-2026). */
+export type WeekDay = 'L' | 'M' | 'X' | 'J' | 'V' | 'S' | 'D'
+export interface StudyProgram {
+  createdAt: string
+  updatedAt: string
+  why: string
+  goal: string
+  success: string
+  experience: string
+  days: WeekDay[]
+  minutesPerDay: number
+  timeSlot: string
+  markets: string[]
+  worry: string
+  ifSkip: string
+}
+
 export interface Profile {
   name: string
   createdAt: string
   bio: string
   onboarding?: OnboardingResult
+  program?: StudyProgram
 }
 
 export interface Settings {

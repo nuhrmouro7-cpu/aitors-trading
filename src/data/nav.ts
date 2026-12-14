@@ -27,6 +27,7 @@ export interface NavGroup { id: string; label: string; items: NavItem[] }
 export const NAV: NavGroup[] = [
   { id: 'general', label: 'General', items: [
     { id: 'dashboard', label: 'Dashboard', path: '/', icon: 'grid', status: 'probada', keywords: 'inicio panel resumen' },
+    { id: 'programa', label: 'Mi programa', path: '/mi-programa', icon: 'calendar', status: 'probada', keywords: 'plan metas horario charla de bienvenida' },
     { id: 'perfil', label: 'Mi perfil', path: '/perfil', icon: 'user', status: 'probada', keywords: 'evaluación inicial nivel' },
     { id: 'objetivos', label: 'Mis objetivos', path: '/objetivos', icon: 'target', status: 'probada', keywords: 'metas diarias semanales' },
     { id: 'buscar', label: 'Buscador global', path: '/buscar', icon: 'search', status: 'probada' },
@@ -107,6 +108,7 @@ export function itemByPath(path: string): NavItem | undefined {
 export const SIMPLE_NAV: { id: string; label: string; items: { label: string; path: string; icon: string }[] }[] = [
   { id: 's-aprender', label: 'Aprender', items: [
     { label: 'Inicio', path: '/', icon: 'grid' },
+    { label: 'Mi programa', path: '/mi-programa', icon: 'calendar' },
     { label: 'Academia', path: '/academia', icon: 'cap' },
     { label: 'Psicología', path: '/psicologia', icon: 'brain' },
     { label: 'Exámenes y repaso', path: '/examenes', icon: 'check' },

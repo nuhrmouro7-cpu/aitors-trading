@@ -13,11 +13,11 @@ import { usePageContext } from '../lib/pageContext'
 import { date, uid, pct, dayKey } from '../lib/format'
 import { NotFound } from './Pending'
 import { ListenButton } from '../components/Speech'
+import { ProgramCard } from './Program'
 
 export function AcademyPage() {
   usePageContext({ section: 'Aitors Academy' })
   const completed = useStore(s => s.academy.completed)
-  const onboarding = useStore(s => s.profile.onboarding)
   const nextId = ROUTE.find(id => !completed[id])
   const doneTotal = ROUTE.filter(id => completed[id]).length
   return (
@@ -26,7 +26,7 @@ export function AcademyPage() {
         Curso por temas. La psicología va dentro de cada tema, justo después de lo que acabas de aprender. {doneTotal} de {ROUTE.length} lecciones hechas.
       </PageHead>
       <DailyTalkReminder />
-      {!onboarding && <div className="callout mb"><p>Haz la <a href={href('/evaluacion-inicial')}>evaluación inicial</a> para adaptar la ruta a tu nivel.</p></div>}
+      <ProgramCard />
       <div className="stack">
         {UNITS.map((u, ui) => {
           const done = u.lessons.filter(id => completed[id]).length

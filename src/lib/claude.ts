@@ -40,6 +40,8 @@ export function contextBlock(s: AppState, flags: ContextFlags): string {
   if (flags.profile) {
     const o = s.profile.onboarding
     parts.push(`Perfil: ${s.profile.name}. ${o ? `Nivel estimado: ${o.level}; experiencia ${o.experience}; ${o.hoursPerWeek} h/semana; objetivos: ${o.goals.join(', ') || 'no indicados'}.` : 'Aún no ha hecho la evaluación inicial.'}`)
+    const pr = s.profile.program
+    if (pr) parts.push(`Su programa: meta «${pr.goal}»; motivo: ${pr.why || 'no indicado'}; estudia ${pr.days.join(',')} unos ${pr.minutesPerDay} min; le interesan: ${pr.markets.join(', ') || 'sin preferencia'}; le preocupa: ${pr.worry || 'nada indicado'}.`)
   }
   if (flags.progress) {
     const p = academicProgress(s)

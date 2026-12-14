@@ -1,4 +1,5 @@
 import { DailyTalkReminder } from './Academy'
+import { ProgramCard } from './Program'
 import { useMemo, useState } from 'react'
 import { useStore, setState } from '../lib/store'
 import { accountMetrics, academicProgress, disciplineSummary, weekKey } from '../lib/selectors'
@@ -62,6 +63,7 @@ export function Dashboard() {
     ),
     'next-lesson': () => (
       <div>
+      <ProgramCard />
       <DailyTalkReminder />
       <div className="card" style={{ background: 'linear-gradient(120deg, var(--card-2), var(--card))' }}>
         {next ? (
@@ -76,9 +78,9 @@ export function Dashboard() {
         ) : (
           <Empty icon="check" title="Has completado todas las lecciones disponibles">Los nuevos módulos aparecerán aquí en cuanto estén publicados. Mientras, repasa con las tarjetas de memoria.</Empty>
         )}
-        {!s.profile.onboarding && (
+        {s.profile.program && !s.profile.onboarding && (
           <div className="callout mt small">
-            <p><b>Primero, la evaluación inicial (5 min).</b> Sirve para adaptar la ruta a tu nivel real. <a href={href('/evaluacion-inicial')}>Hacer la evaluación →</a></p>
+            <p><b>Opcional: evaluación inicial (5 min).</b> Unas preguntas rápidas para ver qué sabes ya. <a href={href('/evaluacion-inicial')}>Hacer la evaluación →</a></p>
           </div>
         )}
       </div>

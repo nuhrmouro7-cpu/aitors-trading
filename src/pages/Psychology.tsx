@@ -8,6 +8,7 @@ import { dateTime, uid, pct } from '../lib/format'
 import { href, navigate } from '../lib/router'
 import { usePageContext } from '../lib/pageContext'
 import { planViolations } from '../lib/journal'
+import { weekDayOf } from '../lib/program'
 import type { Checkin, Emotion } from '../lib/types'
 
 type Tab = 'inicio' | 'chequeo' | 'checklist' | 'impulsos' | 'plan' | 'escenarios' | 'reflexion' | 'historial'
@@ -102,6 +103,9 @@ function Slider({ label, value, onChange, low, high }: { label: string; value: n
 function CheckinTool() {
   const [mode, setMode] = useState<'charla' | 'barras'>('charla')
   const [talkKey, setTalkKey] = useState(0)
+  const program = useStore(s => s.profile.program)
+  const name = useStore(s => s.profile.name)
+  const intro = program ? `Hola, ${name}. Recuerda tu meta: «${program.goal || 'aprender trading paso a paso'}». ${program.days.includes(weekDayOf(new Date())) ? 'Hoy te toca estudiar.' : 'Hoy es tu día de descanso, pero charlar un minuto siempre viene bien.'}` : undefined
   const [v, setV] = useState({ sleep: 3, stress: 2, mood: 3, energy: 3, focus: 3 })
   const [emotions, setEmotions] = useState<Emotion[]>([])
   const [note, setNote] = useState('')
@@ -121,7 +125,7 @@ function CheckinTool() {
     <div className="grid g2">
       {mode === 'charla' ? (
         <div className="stack">
-          <DailyTalk key={talkKey} onDone={onTalkDone} />
+          <DailyTalk key={talkKey} onDone={onTalkDone} intro={intro} />
           <div className="row small">
             {result && <button className="btn ghost sm" onClick={() => { setResult(null); setTalkKey(k => k + 1) }}>Empezar otra charla</button>}
             <button className="btn ghost sm" onClick={() => setMode('barras')}>Prefiero la versión rápida con barras</button>

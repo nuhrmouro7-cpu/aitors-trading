@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Datos de "Mercados hoy": tras el cierre de EE. UU. (martes a sábado) y por la mañana en Europa.
+    - cron: '30 22 * * 1-5'
+    - cron: '0 6 * * 1-6'
 
 permissions:
   contents: read
@@ -26,6 +30,9 @@ jobs:
       - run: npm ci
       - run: npx tsc -b
       - run: npx vitest run
+      - name: Descargar datos de mercado (cierre diario)
+        run: node scripts/fetch-markets.mjs
+        continue-on-error: true
       - run: npx vite build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

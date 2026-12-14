@@ -1,0 +1,193 @@
+import { annotate } from '../data/plain'
+import { useEffect, useMemo, useState } from 'react'
+import { MODULES, lessonsOf, getLesson, ROUTE, moduleOf } from '../data/academy'
+import { getTerm } from '../data/glossary'
+import type { Question } from '../data/types'
+import { setState, useStore } from '../lib/store'
+import { PageHead, Progress, FavButton, toast } from '../components/ui'
+import { Icon } from '../components/Icon'
+import { Exercise } from '../components/Exercises'
+import { QuestionView, isCorrect, givenLabel, type Given } from '../components/Question'
+import { href, navigate } from '../lib/router'
+import { usePageContext } from '../lib/pageContext'
+import { date, uid, pct } from '../lib/format'
+import { NotFound } from './Pending'
+
+export function AcademyPage() {
+  usePageContext({ section: 'Aitors Academy' })
+  const completed = useStore(s => s.academy.completed)
+  const onboarding = useStore(s => s.profile.onboarding)
+  const nextId = ROUTE.find(id => !completed[id])
+  return (
+    <div>
+      <PageHead eyebrow="Formación" title="Aitors Academy" actions={nextId && <a className="btn primary" href={href(`/academia/leccion/${nextId}`)}><Icon name="play" /> Continuar la ruta</a>}>
+        Ruta recomendada: primero psicología y gestión de riesgos, después fundamentos. Puedes moverte libremente, pero el orden importa.
+      </PageHead>
+      {!onboarding && <div className="callout mb"><p>Haz la <a href={href('/evaluacion-inicial')}>evaluación inicial</a> para adaptar la ruta a tu nivel.</p></div>}
+      <div className="stack">
+        {MODULES.map((m, i) => {
+          const ls = lessonsOf(m.id)
+          const done = ls.filter(l => completed[l.id]).length
+          return (
+            <a key={m.id} className="card" href={href(`/academia/modulo/${m.id}`)} style={{ color: 'inherit', textDecoration: 'none', display: 'block' }}>
+              <div className="row between">
+                <div className="row" style={{ gap: 14, flex: 1, minWidth: 0 }}>
+                  <div className="badge blue" style={{ fontSize: '.8rem' }}>{i + 1}</div>
+                  <div style={{ minWidth: 0 }}>
+                    <div className="xs muted">{m.level}</div>
+                    <h2 style={{ margin: 0 }}>{m.title}</h2>
+                    <div className="small muted">{m.description}</div>
+                  </div>
+                </div>
+                {m.status === 'disponible'
+                  ? <div style={{ width: 180 }}><div className="small muted num" style={{ textAlign: 'right' }}>{done}/{ls.length} lecciones</div><Progress value={ls.length ? done / ls.length : 0} label={m.title} /></div>
+                  : <span className="badge amber">Pendiente · {m.pendingTopics?.length} temas</span>}
+              </div>
+            </a>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+export function ModulePage({ id }: { id: string }) {
+  const m = moduleOf(id)
+  usePageContext({ section: 'Aitors Academy', detail: m?.title })
+  const completed = useStore(s => s.academy.completed)
+  if (!m) return <NotFound />
+  const ls = lessonsOf(m.id)
+  return (
+    <div>
+      <a className="small" href={href('/academia')}>← Aitors Academy</a>
+      <PageHead eyebrow={m.level} title={m.title}>{m.description}</PageHead>
+      {m.status === 'pendiente' ? (
+        <div className="card">
+          <div className="callout warn mb"><p><b>Módulo pendiente de desarrollo (fase 3).</b> Estos son los temas que incluirá. No se publicará contenido de relleno: cada lección tendrá explicación, ejercicios, preguntas y fuentes verificables.</p></div>
+          <div className="grid gauto">{m.pendingTopics!.map(t => <div key={t} className="checkline" style={{ cursor: 'default' }}><Icon name="clock" /> {t}</div>)}</div>
+        </div>
+      ) : (
+        <div className="stack">
+          {ls.map((l, i) => (
+            <a key={l.id} className="card row between" href={href(`/academia/leccion/${l.id}`)} style={{ color: 'inherit', textDecoration: 'none' }}>
+              <div className="row" style={{ gap: 12, flex: 1, minWidth: 0 }}>
+                <span className={'badge ' + (completed[l.id] ? 'green' : '')}>{completed[l.id] ? <Icon name="check" /> : i + 1}</span>
+                <div style={{ minWidth: 0 }}><b>{l.title}</b><div className="small muted">{l.objective}</div></div>
+              </div>
+              <span className="small muted">{l.minutes} min</span>
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+export function LessonPage({ id }: { id: string }) {
+  const l = getLesson(id)
+  usePageContext({ section: 'Lección', detail: l?.title })
+  const completedAt = useStore(s => s.academy.completed[id])
+  const quiz = useStore(s => s.academy.quiz[id])
+  useEffect(() => { if (l) setState(s => s.academy.lastLesson === id ? s : ({ ...s, academy: { ...s.academy, lastLesson: id } })) }, [id, l])
+  if (!l) return <NotFound />
+  const idx = ROUTE.indexOf(l.id)
+  const prev = idx > 0 ? getLesson(ROUTE[idx - 1]) : undefined
+  const next = idx < ROUTE.length - 1 ? getLesson(ROUTE[idx + 1]) : undefined
+  const mod = moduleOf(l.module)!
+
+  // Explicación entre paréntesis la primera vez que aparece cada concepto en la lección.
+  const seen = new Set<number>()
+  const t = (text: string) => annotate(text, seen).map((p, i) => typeof p === 'string' ? p : <span key={i}>{p.text} <span className="plain-def">({p.plain})</span></span>)
+
+  const complete = () => {
+    setState(s => ({ ...s, academy: { ...s.academy, completed: { ...s.academy.completed, [l.id]: new Date().toISOString() } } }))
+    toast('Lección completada')
+  }
+
+  return (
+    <article className="prose" style={{ maxWidth: 900 }}>
+      <div className="row small"><a href={href('/academia')}>Academia</a><span className="muted">/</span><a href={href(`/academia/modulo/${mod.id}`)}>{mod.title}</a></div>
+      <PageHead eyebrow={`${mod.title} · ${l.minutes} min`} title={l.title} actions={<FavButton fav={{ type: 'lesson', id: l.id }} />} />
+      <div className="callout"><p><b>Objetivo:</b> {t(l.objective)}</p></div>
+      {completedAt && <p className="small pos mt-s"><Icon name="check" /> Completada el {date(completedAt)}{quiz ? ` · comprobación: ${quiz.correct}/${quiz.total}` : ''}</p>}
+
+      <section className="lesson-section"><h2><Icon name="book" /> Explicación</h2>{l.simple.map((p, i) => <p key={i}>{t(p)}</p>)}</section>
+      <section className="lesson-section card"><h2><Icon name="info" /> Ejemplo: {l.example.title}</h2>{l.example.body.map((p, i) => <p key={i}>{t(p)}</p>)}</section>
+      {l.exercise && <section className="lesson-section"><h2><Icon name="calc" /> Ejercicio interactivo</h2><Exercise id={l.exercise} /></section>}
+      {l.caseStudy && <section className="lesson-section card"><h2>Caso de estudio: {l.caseStudy.title}</h2>{l.caseStudy.body.map((p, i) => <p key={i}>{t(p)}</p>)}</section>}
+      <section className="lesson-section"><h2><Icon name="alert" /> Errores habituales</h2><ul>{l.mistakes.map((m, i) => <li key={i}>{t(m)}</li>)}</ul></section>
+      <section className="lesson-section"><h2><Icon name="list" /> Resumen</h2><ul>{l.summary.map((m, i) => <li key={i}>{t(m)}</li>)}</ul></section>
+      <details className="lesson-section card"><summary><b>Para saber más (opcional)</b> <span className="small muted">· datos, estudios y detalles; no hace falta para seguir</span></summary>{l.technical.map((p, i) => <p key={i}>{t(p)}</p>)}</details>
+      <section className="lesson-section"><h2><Icon name="book" /> Glosario</h2>
+        <div className="stack" style={{ gap: 6 }}>{l.glossary.map(g => { const t = getTerm(g); return t ? <div key={g} className="small"><a href={href(`/glosario?${g}`)}><b>{t.term}</b></a>: {t.def}</div> : null })}</div>
+      </section>
+      <section className="lesson-section"><h2><Icon name="check" /> Preguntas de comprobación</h2>
+        <LessonQuiz lessonId={l.id} questions={l.questions.map(q => ({ ...q, area: l.module, lesson: l.id }))} />
+      </section>
+      <section className="lesson-section"><h2><Icon name="link" /> Fuentes</h2>
+        <ul className="small">{l.sources.map((s, i) => <li key={i}>{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a> : s.name}{s.note ? <span className="muted"> — {s.note}</span> : null}</li>)}</ul>
+        <p className="xs muted">Contenido educativo, no asesoramiento financiero.</p>
+      </section>
+
+      <NoteBox lessonId={l.id} lessonTitle={l.title} />
+
+      <div className="card row between mt" style={{ position: 'sticky', bottom: 12, zIndex: 5 }}>
+        {prev ? <a className="btn ghost" href={href(`/academia/leccion/${prev.id}`)}>← Anterior</a> : <span />}
+        <div className="row">
+          {!completedAt ? <button className="btn primary" onClick={complete}><Icon name="check" /> Marcar como completada</button>
+            : <button className="btn ghost sm" onClick={() => setState(s => { const c = { ...s.academy.completed }; delete c[l.id]; return { ...s, academy: { ...s.academy, completed: c } } })}>Desmarcar</button>}
+          {next && <button className="btn blue" onClick={() => { if (!completedAt) complete(); navigate(`/academia/leccion/${next.id}`) }}>Continuar <Icon name="chevron" /></button>}
+        </div>
+      </div>
+    </article>
+  )
+}
+
+function LessonQuiz({ lessonId, questions }: { lessonId: string; questions: Question[] }) {
+  const [answers, setAnswers] = useState<Record<string, Given>>({})
+  const answered = questions.filter(q => answers[q.id] !== undefined && answers[q.id] !== null).length
+  const correct = questions.filter(q => isCorrect(q, answers[q.id] ?? null)).length
+  const [saved, setSaved] = useState(false)
+  useEffect(() => { setAnswers({}); setSaved(false) }, [lessonId])
+  useEffect(() => {
+    if (saved || answered < questions.length) return
+    setSaved(true)
+    setState(s => ({
+      ...s,
+      academy: { ...s.academy, quiz: { ...s.academy.quiz, [lessonId]: { correct, total: questions.length, date: new Date().toISOString() } } },
+      exams: [...s.exams, {
+        id: uid('x'), date: new Date().toISOString(), area: 'leccion:' + lessonId, mode: 'aprendizaje', difficulty: 0,
+        score: correct / questions.length, durationSec: 0,
+        answers: questions.map(q => ({ questionId: q.id, correct: isCorrect(q, answers[q.id] ?? null), given: givenLabel(q, answers[q.id] ?? null) })),
+      }],
+    }))
+  }, [answered, questions, saved, correct, lessonId, answers])
+  return (
+    <div className="stack">
+      {questions.map((q, i) => <div key={q.id} className="card flat"><QuestionView q={q} index={i} given={answers[q.id] ?? null} onAnswer={g => setAnswers(a => ({ ...a, [q.id]: g }))} reveal /></div>)}
+      {answered === questions.length && <div className={'callout ' + (correct / questions.length >= 0.7 ? 'ok' : 'warn')}><p><b>{correct} de {questions.length} correctas ({pct(correct / questions.length, 0)}).</b> {correct / questions.length >= 0.7 ? 'Buen nivel de comprensión.' : 'Te recomiendo releer la explicación y repetir las preguntas más tarde.'}</p></div>}
+    </div>
+  )
+}
+
+function NoteBox({ lessonId, lessonTitle }: { lessonId: string; lessonTitle: string }) {
+  const notes = useStore(s => s.notes)
+  const existing = useMemo(() => notes.find(n => n.links.some(k => k.type === 'lesson' && k.id === lessonId)), [notes, lessonId])
+  const [text, setText] = useState(existing?.body ?? '')
+  useEffect(() => { setText(existing?.body ?? '') }, [existing?.id, lessonId]) // eslint-disable-line react-hooks/exhaustive-deps
+  const save = () => {
+    const now = new Date().toISOString()
+    setState(s => existing
+      ? { ...s, notes: s.notes.map(n => n.id === existing.id ? { ...n, body: text, updatedAt: now } : n) }
+      : { ...s, notes: [{ id: uid('n'), title: `Apuntes: ${lessonTitle}`, body: text, folder: 'Lecciones', tags: ['lección'], favorite: false, links: [{ type: 'lesson', id: lessonId, label: lessonTitle }], images: [], createdAt: now, updatedAt: now }, ...s.notes] })
+    toast('Apuntes guardados en tu cuaderno')
+  }
+  return (
+    <section className="lesson-section card">
+      <div className="card-head"><h2 style={{ margin: 0 }}><Icon name="notebook" /> Mis apuntes de esta lección</h2>{existing && <a className="small" href={href(`/cuaderno?${existing.id}`)}>Abrir en el cuaderno</a>}</div>
+      <textarea value={text} onChange={e => setText(e.target.value)} rows={4} placeholder="Escribe con tus palabras lo que has entendido…" />
+      <div className="row mt-s"><button className="btn" disabled={!text.trim() || text === existing?.body} onClick={save}>Guardar apuntes</button></div>
+    </section>
+  )
+}
+

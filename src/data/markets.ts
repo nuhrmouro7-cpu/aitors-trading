@@ -1,0 +1,212 @@
+// Fichas educativas por categoría de mercado. Valoraciones cualitativas y orientativas,
+// no datos de mercado en tiempo real. Revisadas en dic-2026.
+
+export type Level = 1 | 2 | 3 | 4 | 5
+
+export interface MarketSheet {
+  id: string
+  name: string
+  short: string
+  description: string
+  how: string
+  features: string[]
+  hours: string
+  volatility: Level
+  liquidity: Level
+  difficulty: Level
+  costs: string
+  risks: string[]
+  leverage: string
+  capital: string
+  diversification: string
+  horizon: string
+  dedication: string
+  data: string
+  simulation: string
+  regulation: string
+}
+
+export const MARKETS: MarketSheet[] = [
+  {
+    id: 'acciones', name: 'Acciones', short: 'Partes de la propiedad de una empresa cotizada.',
+    description: 'Una acción representa una parte del capital de una empresa. Su precio refleja las expectativas sobre los beneficios futuros de la empresa y el apetito de riesgo del mercado.',
+    how: 'Se negocian en bolsas (BME en España, Nasdaq y NYSE en EE. UU., etc.) a través de un bróker. Al contado eres propietario y puedes cobrar dividendos.',
+    features: ['Propiedad real al contado', 'Dividendos posibles', 'Riesgo específico de empresa (resultados, noticias)', 'Gaps frecuentes en aperturas'],
+    hours: 'Horario de cada bolsa. Ejemplos: BME 9:00–17:30 (hora de Madrid); NYSE/Nasdaq 9:30–16:00 (hora de Nueva York, 15:30–22:00 en España la mayor parte del año).',
+    volatility: 3, liquidity: 4, difficulty: 2,
+    costs: 'Comisión por operación, spread (bajo en grandes empresas), cambio de divisa en acciones extranjeras e impuestos sobre transacciones en algunos países.',
+    risks: ['Riesgo de empresa (quiebra, resultados)', 'Gaps entre sesiones', 'Concentración si hay pocos valores'],
+    leverage: 'Sin apalancamiento al contado. En CFD para minoristas UE, máximo 5:1.',
+    capital: 'Bajo: muchos brókers permiten acciones fraccionadas o importes pequeños.',
+    diversification: 'Alta si se combinan sectores y países; baja con pocas acciones.',
+    horizon: 'De días (trading) a décadas (inversión).',
+    dedication: 'Variable; el análisis de empresas requiere tiempo de estudio.',
+    data: 'Abundante; históricos diarios gratuitos en varias fuentes (verificar condiciones de uso).',
+    simulation: 'Alta con datos diarios.',
+    regulation: 'Mercados regulados; en España supervisa la CNMV.',
+  },
+  {
+    id: 'etfs', name: 'ETFs', short: 'Fondos cotizados que replican un índice o cesta.',
+    description: 'Un ETF es un fondo de inversión que cotiza en bolsa como una acción y suele replicar un índice (p. ej. un índice mundial de acciones).',
+    how: 'Se compran y venden en bolsa. Cobran una comisión anual (TER) incluida en el precio.',
+    features: ['Diversificación inmediata', 'Costes anuales bajos en los indexados', 'Gran variedad (acciones, bonos, materias primas)'],
+    hours: 'Horario de la bolsa donde cotiza.',
+    volatility: 2, liquidity: 4, difficulty: 1,
+    costs: 'TER anual, comisión de compraventa y spread.',
+    risks: ['Riesgo del mercado que replica', 'ETFs apalancados/inversos: complejos y no aptos para mantener a largo plazo'],
+    leverage: 'Ninguno en ETFs normales.',
+    capital: 'Bajo.',
+    diversification: 'Muy alta en ETFs de índices amplios.',
+    horizon: 'Principalmente largo plazo.',
+    dedication: 'Baja para inversión pasiva.',
+    data: 'Abundante.',
+    simulation: 'Alta.',
+    regulation: 'Fondos UCITS regulados en la UE.',
+  },
+  {
+    id: 'indices', name: 'Índices', short: 'Medidas del comportamiento de un conjunto de acciones.',
+    description: 'Un índice (IBEX 35, S&P 500, DAX…) resume la evolución de un grupo de acciones. No se compra directamente: se opera mediante ETFs, futuros o CFD.',
+    how: 'Para trading se usan futuros o CFD sobre el índice; para inversión, ETFs o fondos indexados.',
+    features: ['Menos riesgo específico que una acción individual', 'Muy seguidos por traders intradía', 'Reaccionan a datos macro'],
+    hours: 'Los futuros sobre índices principales cotizan casi 24 h entre semana; el índice al contado, en el horario de su bolsa.',
+    volatility: 3, liquidity: 5, difficulty: 3,
+    costs: 'Spread y comisiones del futuro o CFD; financiación en CFD.',
+    risks: ['Apalancamiento en derivados', 'Movimientos bruscos en datos macro'],
+    leverage: 'CFD minoristas UE: 20:1 índices principales, 10:1 el resto.',
+    capital: 'Futuros estándar requieren mucho capital; micro futuros y CFD permiten menos.',
+    diversification: 'Media (un solo mercado).',
+    horizon: 'Intradía a largo plazo.',
+    dedication: 'Alta si se opera intradía.',
+    data: 'Diarios disponibles gratuitamente; intradía, más difícil.',
+    simulation: 'Alta.',
+    regulation: 'Futuros en mercados regulados; CFD supervisados (ESMA/CNMV).',
+  },
+  {
+    id: 'forex', name: 'Forex (divisas)', short: 'Compraventa de pares de monedas.',
+    description: 'En Forex se intercambia una moneda por otra (EUR/USD, GBP/USD…). Es el mercado con más volumen del mundo según el BIS.',
+    how: 'Mercado descentralizado (OTC). Los minoristas suelen operar con CFD o contado con apalancamiento a través de brókers.',
+    features: ['24 h de lunes a viernes', 'Movimientos porcentuales pequeños, compensados con apalancamiento', 'Sensible a tipos de interés y datos macro'],
+    hours: 'Abre el domingo por la noche (hora europea) y cierra el viernes por la noche. Sesiones: Asia, Londres y Nueva York.',
+    volatility: 2, liquidity: 5, difficulty: 3,
+    costs: 'Spread (muy bajo en pares principales), comisión en algunas cuentas y swap nocturno.',
+    risks: ['Apalancamiento elevado', 'Noticias de bancos centrales', 'Proveedores no regulados abundantes'],
+    leverage: 'CFD minoristas UE: 30:1 pares principales, 20:1 el resto.',
+    capital: 'Bajo con micro lotes.',
+    diversification: 'Baja: muchos pares están correlacionados con el USD.',
+    horizon: 'Intradía a semanas.',
+    dedication: 'Alta.',
+    data: 'Diarios de referencia del BCE gratuitos; intradía, según proveedor.',
+    simulation: 'Alta.',
+    regulation: 'Brókers supervisados; cuidado con entidades no autorizadas (ver advertencias de la CNMV).',
+  },
+  {
+    id: 'cripto', name: 'Criptomonedas', short: 'Activos digitales basados en cadenas de bloques.',
+    description: 'Bitcoin, Ether y otras criptomonedas cotizan 24/7 en plataformas de intercambio. Su valoración no se basa en flujos de caja tradicionales y su volatilidad es muy alta.',
+    how: 'Al contado en plataformas de criptoactivos (con custodia propia o de la plataforma) o con derivados.',
+    features: ['24 horas, 7 días', 'Volatilidad muy alta', 'Caídas superiores al 70 % han ocurrido varias veces en su historia'],
+    hours: '24/7.',
+    volatility: 5, liquidity: 3, difficulty: 4,
+    costs: 'Comisiones de la plataforma, spread, comisiones de red al retirar.',
+    risks: ['Volatilidad extrema', 'Riesgo de plataforma y custodia', 'Fraudes y proyectos sin valor', 'Regulación en evolución (MiCA en la UE)'],
+    leverage: 'CFD minoristas UE: 2:1.',
+    capital: 'Bajo (fraccionable).',
+    diversification: 'Baja: las criptomonedas suelen moverse muy correlacionadas.',
+    horizon: 'Muy variable.',
+    dedication: 'Alta por operar 24/7.',
+    data: 'Históricos gratuitos de algunas plataformas mediante API pública (verificar condiciones).',
+    simulation: 'Alta.',
+    regulation: 'Reglamento MiCA en la UE; la CNMV advierte de su elevado riesgo.',
+  },
+  {
+    id: 'materias-primas', name: 'Materias primas', short: 'Petróleo, oro, gas, trigo, cobre…',
+    description: 'Bienes físicos cuyo precio depende de oferta, demanda, inventarios, clima y geopolítica. Se operan normalmente con futuros, ETCs o CFD.',
+    how: 'Futuros en mercados organizados, ETCs/ETFs o CFD.',
+    features: ['Estacionalidad en algunas', 'Sensibles a geopolítica y clima', 'El oro se usa a menudo como activo refugio'],
+    hours: 'Según el mercado de futuros; muchas cotizan casi 24 h entre semana.',
+    volatility: 4, liquidity: 3, difficulty: 4,
+    costs: 'Spread, comisiones, roll de futuros (coste o beneficio al cambiar de vencimiento).',
+    risks: ['Gaps por eventos', 'Estructura de futuros (contango/backwardation)', 'Apalancamiento'],
+    leverage: 'CFD minoristas UE: 20:1 oro, 10:1 resto.',
+    capital: 'Medio-alto en futuros; bajo en CFD/ETC.',
+    diversification: 'Aporta diversificación frente a acciones.',
+    horizon: 'Días a meses.',
+    dedication: 'Media-alta.',
+    data: 'Diarios disponibles; algunos gratuitos.',
+    simulation: 'Media (hay que modelar el roll).',
+    regulation: 'Mercados de futuros regulados.',
+  },
+  {
+    id: 'futuros', name: 'Futuros', short: 'Contratos estandarizados de compraventa a fecha futura.',
+    description: 'Un futuro obliga a comprar o vender un activo a un precio y fecha determinados. Cotizan en mercados organizados con cámara de compensación.',
+    how: 'A través de brókers con acceso a mercados de futuros. Requieren margen inicial y liquidación diaria de pérdidas y ganancias.',
+    features: ['Apalancados por naturaleza', 'Tamaño de contrato fijo (existen micro contratos)', 'Vencimientos'],
+    hours: 'Casi 24 h entre semana en los principales.',
+    volatility: 4, liquidity: 4, difficulty: 4,
+    costs: 'Comisión por contrato, spread (bajo en los líquidos), roll.',
+    risks: ['Pérdidas superiores al margen depositado', 'Llamadas de margen'],
+    leverage: 'Implícito, fijado por el margen del mercado.',
+    capital: 'Alto en contratos estándar; menor en micros.',
+    diversification: 'Según el subyacente.',
+    horizon: 'Intradía a meses.',
+    dedication: 'Alta.',
+    data: 'Intradía de calidad suele ser de pago.',
+    simulation: 'Media-alta.',
+    regulation: 'Mercados regulados; producto complejo según MiFID II.',
+  },
+  {
+    id: 'opciones', name: 'Opciones', short: 'Derecho (no obligación) a comprar o vender a un precio.',
+    description: 'Una opción call da el derecho a comprar y una put el derecho a vender un activo a un precio (strike) hasta una fecha. El comprador paga una prima.',
+    how: 'En mercados organizados a través de brókers con acceso a derivados.',
+    features: ['Pérdida limitada a la prima para el comprador', 'Pérdidas potencialmente muy grandes para el vendedor', 'Valor afectado por tiempo y volatilidad (griegas)'],
+    hours: 'Horario de su mercado.',
+    volatility: 5, liquidity: 3, difficulty: 5,
+    costs: 'Prima, comisiones y spreads a veces amplios.',
+    risks: ['Pérdida de valor por paso del tiempo', 'Complejidad de valoración', 'Ventas descubiertas con riesgo muy alto'],
+    leverage: 'Implícito y variable.',
+    capital: 'Bajo para comprar; alto para vender (garantías).',
+    diversification: 'Herramienta de cobertura o especulación.',
+    horizon: 'Días a meses.',
+    dedication: 'Muy alta (requiere estudio específico).',
+    data: 'Cadenas de opciones históricas suelen ser de pago.',
+    simulation: 'Baja sin datos de calidad.',
+    regulation: 'Producto complejo según MiFID II.',
+  },
+  {
+    id: 'cfds', name: 'CFDs', short: 'Contratos por diferencias apalancados.',
+    description: 'Derivado OTC que paga la diferencia del precio de un subyacente entre apertura y cierre. Permite operar al alza o a la baja con apalancamiento sin poseer el activo.',
+    how: 'Directamente con el proveedor, que suele ser tu contraparte.',
+    features: ['Apalancamiento limitado por ESMA', 'Protección de saldo negativo para minoristas', 'Cierre por margen al 50 %'],
+    hours: 'Según el subyacente y el proveedor.',
+    volatility: 4, liquidity: 3, difficulty: 4,
+    costs: 'Spread, financiación diaria, a veces comisión.',
+    risks: ['La mayoría de cuentas minoristas pierde dinero (porcentaje publicado por cada proveedor)', 'Riesgo de contraparte', 'Conflicto de interés'],
+    leverage: '30:1 a 2:1 según subyacente (ESMA).',
+    capital: 'Bajo, lo que facilita sobreexponerse.',
+    diversification: 'Según subyacente.',
+    horizon: 'Corto plazo (la financiación penaliza mantenerlos).',
+    dedication: 'Alta.',
+    data: 'Del proveedor.',
+    simulation: 'Alta.',
+    regulation: 'Medidas de intervención de ESMA (2018) y CNMV; producto complejo.',
+  },
+  {
+    id: 'bonos', name: 'Bonos', short: 'Deuda emitida por Estados o empresas.',
+    description: 'Un bono es un préstamo: el emisor paga intereses (cupón) y devuelve el principal al vencimiento. Su precio se mueve en sentido contrario a los tipos de interés.',
+    how: 'Directamente (subastas del Tesoro, mercado secundario) o mediante fondos y ETFs.',
+    features: ['Ingresos periódicos', 'Sensibilidad a tipos de interés (duración)', 'Riesgo de crédito del emisor'],
+    hours: 'Mercados OTC y bolsas en horario laboral; futuros de bonos casi 24 h.',
+    volatility: 2, liquidity: 3, difficulty: 3,
+    costs: 'Spread, comisiones de custodia.',
+    risks: ['Subida de tipos (caída de precio)', 'Impago del emisor', 'Inflación'],
+    leverage: 'Ninguno al contado.',
+    capital: 'Medio; bajo mediante fondos.',
+    diversification: 'Alta frente a acciones en muchos periodos.',
+    horizon: 'Medio y largo plazo.',
+    dedication: 'Baja-media.',
+    data: 'Tipos oficiales gratuitos (BCE, Banco de España, FRED).',
+    simulation: 'Media.',
+    regulation: 'Mercados supervisados.',
+  },
+]
+
+export const LEVEL_LABEL = ['', 'Muy baja', 'Baja', 'Media', 'Alta', 'Muy alta']

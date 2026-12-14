@@ -1,0 +1,60 @@
+import { useState } from 'react'
+import { Icon } from './Icon'
+import { copyText, toast } from './ui'
+import { useCurrentPageContext } from '../lib/pageContext'
+import { AI_MODES, buildPrompt, CLAUDE_URL } from '../lib/claude'
+import { href } from '../lib/router'
+
+const QUICK = [
+  { id: 'simple', label: 'Explícamelo más sencillo', text: 'Explícame esto de forma más sencilla, con una analogía de la vida diaria.' },
+  { id: 'tecnico', label: 'Explicación técnica', text: 'Dame la explicación técnica, con fórmulas si las hay.' },
+  { id: 'ejemplo', label: 'Dame un ejemplo', text: 'Ponme un ejemplo práctico con números.' },
+  { id: 'ejercicios', label: 'Genera ejercicios', text: 'Hazme 3 preguntas de comprobación (sin darme las respuestas hasta que conteste).' },
+  { id: 'relacionados', label: 'Conceptos relacionados', text: '¿Qué conceptos relacionados debería repasar y en qué orden?' },
+]
+
+export function TutorDrawer({ onClose }: { onClose: () => void }) {
+  const ctx = useCurrentPageContext()
+  const [q, setQ] = useState('')
+  const mode = AI_MODES.find(m => m.id === 'tutor')!
+  const section = ctx.section + (ctx.detail ? ` — ${ctx.detail}` : '')
+  const prompt = buildPrompt({ mode, request: q, section, examLock: ctx.examLock })
+
+  async function send(text: string) {
+    const p = buildPrompt({ mode, request: text, section, examLock: ctx.examLock })
+    const ok = await copyText(p)
+    toast(ok ? 'Pregunta copiada. Pégala en Claude con Ctrl+V.' : 'No se pudo copiar; selecciona el texto y cópialo a mano.', ok ? 'ok' : 'error')
+    if (ok) window.open(CLAUDE_URL, '_blank', 'noopener')
+  }
+
+  return (
+    <aside className="drawer" role="dialog" aria-label="Tutor contextual">
+      <div className="modal-head" style={{ padding: '16px 18px 0' }}>
+        <h2 className="row" style={{ gap: 8 }}><Icon name="help" /> Tutor contextual</h2>
+        <button className="btn ghost icon-btn" onClick={onClose} aria-label="Cerrar tutor"><Icon name="x" /></button>
+      </div>
+      <div className="drawer-body stack">
+        <div className="callout small">
+          <p>Estás en <b>{section}</b>. El tutor prepara tu pregunta con este contexto para que la pegues en Claude. Es gratis y no envía nada por su cuenta.</p>
+        </div>
+        {ctx.examLock && <div className="callout warn small"><p><b>Examen en curso:</b> la petición pedirá a Claude que no revele respuestas.</p></div>}
+        {ctx.replayLock && <div className="callout warn small"><p><b>Market Replay:</b> no se envía información de velas futuras.</p></div>}
+        <label className="field">Tu duda
+          <textarea value={q} onChange={e => setQ(e.target.value)} placeholder="Ej.: no entiendo por qué el tamaño cambia si muevo el stop" rows={4} />
+        </label>
+        <button className="btn primary" disabled={!q.trim()} onClick={() => send(q)}><Icon name="copy" /> Copiar y abrir Claude</button>
+        <div>
+          <div className="xs muted mb" style={{ marginBottom: 6 }}>Peticiones rápidas sobre esta sección</div>
+          <div className="row">
+            {QUICK.map(x => <button key={x.id} className="chip" onClick={() => send(x.text)}>{x.label}</button>)}
+          </div>
+        </div>
+        <details>
+          <summary className="small muted" style={{ cursor: 'pointer' }}>Ver el texto que se copiará</summary>
+          <pre style={{ whiteSpace: 'pre-wrap', background: 'var(--bg-2)', padding: 10, borderRadius: 8, border: '1px solid var(--border)' }}>{prompt}</pre>
+        </details>
+        <a className="small" href={href('/ia')} onClick={onClose}>Abrir Aitors AI con más modos y contexto →</a>
+      </div>
+    </aside>
+  )
+}

@@ -9,14 +9,6 @@ import { num, pct } from './format'
 
 export const CLAUDE_URL = 'https://claude.ai/new'
 
-/**
- * Abre Claude (con la cuenta que tenga el usuario) con la pregunta ya escrita.
- * El parámetro ?q= está documentado para la app de escritorio; en la web no lo está,
- * así que además se copia al portapapeles por si no aparece escrita.
- */
-export function claudeLink(prompt: string): string {
-  return `${CLAUDE_URL}?q=${encodeURIComponent(prompt.slice(0, 12000))}`
-}
 
 export interface AiMode { id: string; label: string; role: string; icon: string; examples: string[] }
 

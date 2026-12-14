@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Icon } from './Icon'
-import { copyText, toast } from './ui'
 import { useCurrentPageContext } from '../lib/pageContext'
-import { AI_MODES, buildPrompt, claudeLink } from '../lib/claude'
+import { AI_MODES, buildPrompt } from '../lib/claude'
+import { openAskClaude } from './AskClaude'
 import { href } from '../lib/router'
 import { ChatBox } from './ChatBox'
 import { useChatReady } from '../lib/chat'
@@ -23,11 +23,8 @@ export function TutorDrawer({ onClose }: { onClose: () => void }) {
   const prompt = buildPrompt({ mode, request: q, section, examLock: ctx.examLock })
   const ready = useChatReady()
 
-  async function send(text: string) {
-    const p = buildPrompt({ mode, request: text, section, examLock: ctx.examLock })
-    const ok = await copyText(p)
-    toast(ok ? 'Abriendo Claude con tu pregunta. Si no aparece escrita, pégala con Ctrl+V.' : 'No se pudo copiar; selecciona el texto y cópialo a mano.', ok ? 'ok' : 'error')
-    window.open(claudeLink(p), '_blank', 'noopener')
+  function send(text: string) {
+    openAskClaude(buildPrompt({ mode, request: text, section, examLock: ctx.examLock }))
   }
 
   return (
@@ -46,7 +43,7 @@ export function TutorDrawer({ onClose }: { onClose: () => void }) {
         </>}
         {!ready && <>
         <div className="callout small">
-          <p>Estás en <b>{section}</b>. Escribe tu duda y se abrirá Claude con tu cuenta y la pregunta ya preparada, con el contexto de esta sección.</p>
+          <p>Estás en <b>{section}</b>. Escribe tu duda y te ayudo a llevarla a Claude, junto con el contexto de esta sección.</p>
         </div>
         {ctx.examLock && <div className="callout warn small"><p><b>Examen en curso:</b> la petición pedirá a Claude que no revele respuestas.</p></div>}
         {ctx.replayLock && <div className="callout warn small"><p><b>Market Replay:</b> no se envía información de velas futuras.</p></div>}

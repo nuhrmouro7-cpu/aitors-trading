@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
-import { AI_MODES, buildPrompt, contextBlock, claudeLink, type ContextFlags } from '../lib/claude'
+import { AI_MODES, buildPrompt, contextBlock, type ContextFlags } from '../lib/claude'
+import { openAskClaude } from '../components/AskClaude'
 import { useStore, setState } from '../lib/store'
-import { PageHead, copyText, toast, StatusBadge } from '../components/ui'
+import { PageHead, toast, StatusBadge } from '../components/ui'
 import { Icon } from '../components/Icon'
 import { navigate } from '../lib/router'
 import { usePageContext } from '../lib/pageContext'
@@ -23,11 +24,7 @@ export function AIPage({ mode }: { mode?: string }) {
   const ctx = useMemo(() => contextBlock(s, flags), [s, flags])
   const prompt = buildPrompt({ mode: m, request: req, context: ctx })
 
-  const send = async () => {
-    const ok = await copyText(prompt)
-    toast(ok ? 'Abriendo Claude con tu pregunta. Si no aparece escrita, pégala con Ctrl+V.' : 'No se pudo copiar: selecciona el texto manualmente.', ok ? 'ok' : 'error')
-    window.open(claudeLink(prompt), '_blank', 'noopener')
-  }
+  const send = () => openAskClaude(prompt)
   const saveAnswer = () => {
     const now = new Date().toISOString()
     const id = uid('n')
@@ -41,7 +38,7 @@ export function AIPage({ mode }: { mode?: string }) {
     <div>
       <PageHead eyebrow="Inteligencia artificial" title="Pregúntale al profesor" actions={<StatusBadge status={ready ? 'implementada' : 'probada'} />}>
         {ready ? 'Claude contesta tus dudas aquí mismo. Conoce tu nivel y tu progreso en la academia (puedes cambiar qué ve más abajo).'
-          : 'Escribe tu duda y se abrirá Claude, con tu cuenta, con la pregunta ya preparada y el contexto que elijas. Sin costes extra.'}
+          : 'Escribe tu duda y llévala a Claude con un clic para copiar y otro para pegar, usando tu cuenta. Sin costes extra.'}
       </PageHead>
       {ready && <>
         <div className="card mb" style={{ maxWidth: 860 }}>
@@ -49,7 +46,7 @@ export function AIPage({ mode }: { mode?: string }) {
         </div>
         <h2 className="mt">Otras formas de preguntar</h2>
       </>}
-      <div className="callout mb small"><p><b>Cómo funciona:</b> 1) elige un modo, 2) escribe tu petición, 3) marca qué contexto compartir, 4) pulsa «Preguntar a Claude»: se abre con la pregunta ya escrita (si no aparece, pégala con Ctrl+V). Si quieres conservar la respuesta, pégala abajo y se guardará en tu cuaderno.</p></div>
+      <div className="callout mb small"><p><b>Cómo funciona:</b> 1) elige un modo, 2) escribe tu petición, 3) marca qué contexto compartir, 4) pulsa «Preguntar a Claude» y sigue los 3 pasos: copiar, abrir Claude y pegar. Si quieres conservar la respuesta, pégala abajo y se guardará en tu cuaderno.</p></div>
       <div className="grid g2">
         <div className="card stack">
           <h2>1. Modo</h2>

@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { NAV, ALL_ITEMS, SIMPLE_NAV } from './data/nav'
 import { Icon, Logo } from './components/Icon'
 import { UiHost, Modal } from './components/ui'
+import { AskClaudeHost } from './components/AskClaude'
 import { TutorDrawer } from './components/Tutor'
 import { SearchModal } from './components/SearchModal'
 import { href, match, navigate, usePath } from './lib/router'
@@ -211,6 +212,7 @@ export default function App() {
         </Modal>
       )}
       <UiHost />
+      <AskClaudeHost />
     </div>
   )
 }

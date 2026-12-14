@@ -53,3 +53,4 @@
 - Portada de bienvenida al entrar ("Bienvenido a Aitors Trading… ¿Estás listo?") que se desliza hacia arriba al pulsar el botón. Una vez por visita; si ya ha empezado el curso, dice "Bienvenido de nuevo".
 - La guía "Por dónde empezar" pasa a ser un botón pequeño: "¿No sabes por dónde empezar? Pincha aquí".
 - Portada: salida animada más lenta (el texto se desvanece, la portada sube con forma de telón curvo y la web aparece subiendo) y se puede deslizar con el dedo hacia arriba.
+- Portada en ordenador: se pasa como una diapositiva arrastrando con el ratón, con la rueda o con las flechas; efecto de telón con desenfoque y gráfico que sube.

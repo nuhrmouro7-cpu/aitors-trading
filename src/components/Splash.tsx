@@ -26,13 +26,15 @@ export function Splash() {
     window.setTimeout(() => setState('gone'), 1500)
     window.setTimeout(() => document.body.classList.remove('app-entering'), 1800)
   }
-  // Deslizar con el dedo hacia arriba también abre la web.
-  const onStart = (e: React.TouchEvent) => { startY.current = e.touches[0].clientY }
-  const onMove = (e: React.TouchEvent) => { if (startY.current !== null) setDrag(Math.min(0, e.touches[0].clientY - startY.current)) }
-  const onEnd = () => { if (drag < -70) enter(); else setDrag(0); startY.current = null }
+  // Como pasar una diapositiva: arrastrar hacia arriba (dedo o ratón), la rueda del ratón o las flechas del teclado.
+  const onDown = (e: React.PointerEvent) => { if ((e.target as HTMLElement).closest('button')) return; startY.current = e.clientY; (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId) }
+  const onMove = (e: React.PointerEvent) => { if (startY.current !== null) setDrag(Math.min(0, e.clientY - startY.current)) }
+  const onUp = () => { if (startY.current === null) return; if (drag < -70) enter(); else setDrag(0); startY.current = null }
+  const onWheel = (e: React.WheelEvent) => { if (state === 'show' && Math.abs(e.deltaY) > 10) enter() }
+  const onKey = (e: React.KeyboardEvent) => { if (state === 'show' && ['ArrowUp', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); enter() } }
   return (
     <div className={'splash' + (state === 'leaving' ? ' leaving' : '')} role="dialog" aria-modal="true" aria-label="Bienvenida"
-      onTouchStart={onStart} onTouchMove={onMove} onTouchEnd={onEnd}
+      onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onWheel={onWheel} onKeyDown={onKey}
       style={drag ? { transform: `translateY(${drag}px)`, transition: 'none' } : undefined}>
       <div className="splash-glow" aria-hidden />
       <svg className="splash-chart" viewBox="0 0 600 160" preserveAspectRatio="none" aria-hidden>
